@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { SEED_BLOG } from "@/lib/blog";
-import { FEATURES, HERO_ACTIONS } from "@/site/content";
+import { FEATURES, HERO_ACTIONS, heroActions } from "@/site/content";
 import { Gallery } from "@/site/Gallery";
 import { HeroRotator } from "@/site/HeroRotator";
 import { HERO_COPY, HERO_COPY_CHOSEN, HERO_CREDS, HERO_KICKER, POST_ART } from "@/site/homeData";
@@ -51,7 +51,7 @@ export function HomePage() {
               <div>
                 <p className="sentence">{copy.head}</p>
                 <p className="sub">{copy.sub}</p>
-                <div className="actions">{HERO_ACTIONS.map((a) => <HeroAction key={a.label} a={a} />)}</div>
+                <div className="actions">{heroActions().map((a) => <HeroAction key={a.label} a={a} />)}</div>
               </div>
             </div>
           </div>

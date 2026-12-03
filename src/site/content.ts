@@ -5,12 +5,15 @@ export const FEATURES = {
   services: false,
   /** Homepage "From the notebook" strip: off for now (Rick, 2026-12-02) until new posts are planned and written. */
   notebook: false,
+  /** Blog nav link and the hero's "Read the Blog" button: hidden for now (Rick, 2026-12-02), to restore as soon as new
+      posts are ready. The /blog pages stay reachable because existing links (Substack, the travel globe) point to them. */
+  blog: false,
 };
 
 export interface NavItem { label: string; to: string; feature?: keyof typeof FEATURES }
 export const NAV: NavItem[] = [
   { label: "Gallery", to: "/" },
-  { label: "Blog", to: "/blog" },
+  { label: "Blog", to: "/blog", feature: "blog" },
   { label: "Services", to: "/services", feature: "services" },
   { label: "Resumé", to: "/resume" },
   { label: "About", to: "/about" },
@@ -29,11 +32,12 @@ export const EXT: { key: ExtKey; label: string; href: string; internal?: boolean
    the plan replaces it with the form or a public alias before launch. */
 export const CONTACT_HREF = "mailto:rsegrest77+ghpg@gmail.com?subject=Let%27s%20work%20together";
 
-export const HERO_ACTIONS = [
+export const HERO_ACTIONS: { label: string; href: string; primary?: boolean; feature?: keyof typeof FEATURES }[] = [
   { label: "See My Work", href: "#gallery", primary: true },
-  { label: "Read the Blog", href: "/blog" },
+  { label: "Read the Blog", href: "/blog", feature: "blog" },
   { label: "Hire Me", href: CONTACT_HREF },
 ];
+export const heroActions = () => HERO_ACTIONS.filter((a) => !a.feature || FEATURES[a.feature]);
 
 export interface CloseAction { label: string; href: string; primary?: boolean }
 export const CLOSE = {
