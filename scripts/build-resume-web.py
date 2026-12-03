@@ -2,9 +2,10 @@
 """Builds src/site/resumeData.json (the Resume page's content) from content/resume/SegrestRickResume_v<version>_web.md.
 
 Run after any edit to the web Markdown:  python3 scripts/build-resume-web.py [path/to/..._web.md]
-The page renders only what this produces, so the website and the Markdown can't drift apart. The master copy of the
-Markdown lives in the resumé version folder on the Samba share and is tracked in ~/wiki-career/resume-drafts/; copy the
-updated file into content/resume/ before rebuilding.
+The page renders only what this produces, so the website and the Markdown can't drift apart. The _web.md file is itself
+generated: its source is SegrestRickResume_v<version>_master.md in the resumé version folder on the Samba share, which
+holds the paper and web versions side by side. ~/wiki-career/resume-drafts/build/build-resume.py --site splits the
+master, copies _web.md here, and runs this script; don't edit content/resume/*_web.md by hand.
 Layout notes in the Markdown ("[Role summary]", "(grid)", "(list)", "(collapsed list)") are read, never displayed.
 Requires pandoc (~/.local/bin/pandoc or on PATH).
 """

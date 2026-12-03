@@ -1,5 +1,5 @@
-<!-- SegrestRickResume v20261129 (web). Content for the ricksegrest.com Resume page, written from SegrestRickResume_v20261129_public.md on 2026-11-29.
-How to read this file: each "####" line is a HEADLINE shown in the page's overview; the paragraph under it is the DETAIL that opens when a reader expands that item. "[Role summary]" marks the sentence shown under each role without expanding (the label itself is not displayed). Labels in parentheses, like (grid) or (list), and in square brackets are notes for the page layout, not page text. -->
+<!-- GENERATED from SegrestRickResume_v20261129_master.md by build-resume.py: edit the master, not this file.
+Content for the ricksegrest.com Resume page. Each "####" line is a HEADLINE shown in the page's overview; the text under it is the DETAIL that opens when a reader expands that item. "[Role summary]" marks the sentence shown under each role without expanding. Labels in parentheses, like (grid) or (list), are notes for the page layout. -->
 
 # Resumé
 
@@ -11,21 +11,40 @@ Buttons: **Download PDF** · **Email me** · **More about me**
 
 Subject Matter Expert in Digital Transformation and User Experience, and Senior Software Engineer with 20+ years building tools that solve real problems for complex aerospace, scientific, and defense organizations. I start by listening: gathering stakeholders' challenges and using employees' own experiences as evidence to find the true nature of a problem. Then I propose practical solutions, grounded in hands-on full-stack development and fluency with agentic AI and media generation tools, explain them in writing and video so everyone understands both the problem and the fix, and stay to help implement it and get it adopted.
 
+## Core knowledge & expertise (grid)
+
+- **Digital Transformation & UX:** Stakeholder interviews and discovery; process and workflow analysis; evidence-based problem definition; defining requirements with stakeholders; phased roadmaps; usability testing and UX review; prototyping in Figma and Adobe XD.
+- **Front-end & mobile:** React, TypeScript/JavaScript; Semantic UI, IBM Carbon, Material UI; Swift/UIKit and React Native; C++/Qt and Java Swing/FX for legacy systems.
+- **Data visualization:** D3, Plotly, NASA WorldWind, and custom charting.
+- **Back-end & data:** Python (Flask), Node.js, WebSockets; PostgreSQL, SQL Server, MongoDB; Linux; Microsoft Power Platform.
+- **AI:** Agentic coding tools (Claude Code, Hermes Agent, Pi, and others), matched to the task by tool, model, and deployment; commercial, cloud-hosted, and self-hosted models; LLM, multimodal, and vision APIs; AI-maintained knowledge bases; generative image, video, and audio production.
+- **Delivery practices:** Agile Scrum, Kanban, test-driven development; Docker, Git, GitHub, GitLab; Atlassian API automation; containerized deployment and single sign-on.
+- **Analysis & modeling:** MATLAB, Minitab, R, and SciPy for modeling and simulation.
+- **Communication:** Technical writing, tutorials, courses, and presentations; scripted, narrated explainer videos.
+
 ## Experience
 
 ### Amentum Space Exploration Group (formerly Jacobs) — Huntsville, AL
 
 *Subject Matter Expert & Senior Software Engineer · 2019 – Present*
 
-[Role summary] Full-time Subject Matter Expert on the Digital Transformation Team for NASA's Materials & Processes (EM) directorate, after earlier work across advanced concepts, digital-twin, and flight-software teams.
+[Role summary] Full-time Subject Matter Expert on the Digital Transformation Team for NASA's Materials & Processes (EM) directorate, interviewing branches to find inefficiencies and improving processes, communication, and coordination by building or deploying tools; earlier work across advanced concepts, digital-twin, and flight-software teams.
 
 #### Built a cost-estimating system with its key stakeholder, replacing error-prone spreadsheets
 
-PRICE (Project Requirements and Integrated Cost Estimator) replaces an offline-spreadsheet estimating process that had caused multiple accounting errors, most visibly the same work quoted twice because it appeared in two spreadsheet copies. I built it from scratch, working directly with the stakeholder who wrote its requirements, from how she actually worked. As the approved deployment route changed, I rebuilt it three times: first as a desktop app on Microsoft Dataverse, then in Power Apps when that became the only approved route, then as a full-stack web application once the low-code route proved a dead end. It's now in her hands for user testing, and it's staged to go live as soon as hosting is approved, with containers ready for several web servers and databases and role-based single sign-on already tested.
+PRICE (Project Requirements and Integrated Cost Estimator) replaces an offline-spreadsheet process for developing project requirements, scope, and cost, which had caused multiple accounting errors, most visibly the same work quoted twice because it appeared in two spreadsheet copies, and which kept groups from sharing that information at all. I built it from scratch, working directly with the stakeholder who wrote its requirements, from how she actually worked. As more robust target platforms were approved, I rebuilt and improved the deployment architecture three times: first as a desktop app on Microsoft Dataverse, then in Power Apps when that became the only approved route, then as a full-stack web application once the low-code route proved a dead end. It's now in her hands for user testing, and it's staged to go live as soon as hosting is approved, with containers ready for several web servers and databases and role-based single sign-on already tested.
+
+#### Built a schedule-status dashboard for leaders across Marshall Space Flight Center
+
+A dashboard application that reads schedules and project plans from Microsoft Project and Primavera P6 and reports the most recent available status to leaders in different buildings across Marshall Space Flight Center. Each project is classified as ahead of schedule, on time, behind schedule, or blocked, and the dashboard shows the reported reasons for delays and the causes of blocked projects.
+
+#### Conceived and built the Recertification Queue Monitor for the Hydrogen Test Facility
+
+An application that keeps track of components that must be recertified, so that systems aren't taken offline because a recertification was overlooked. I conceived it from interviews with the Hydrogen Test Facility team about their pain points, then developed it.
 
 #### Created and maintain the knowledge base for NASA EM's Digital Transformation Team
 
-A 124-page, AI-maintained, linked knowledge vault that drives the Digital Transformation effort. It's built from the branch discovery interviews (I take the notes, ask the follow-up questions, and turn what we hear into solution ideas), from analysis of the team's code, and from more than 17,000 documents left by a retiring engineer. It's organized around the team's goals so that every problem statement and solution proposal links to its supporting evidence, and I update it after every meeting and new finding. It's the source of the team's reports and artifacts, and the basis of a proposed AI pilot to capture the knowledge of experts nearing retirement.
+124 AI-maintained, linked pages in an llm-wiki format that drive the Digital Transformation effort. It's built from the branch discovery interviews (I take the notes, ask the follow-up questions, and turn what we hear into solution ideas), from analysis of the team's code, and from more than 17,000 documents left by a retiring engineer. It's organized around the team's goals so that every problem statement and solution proposal links to its supporting evidence, and I update it after every meeting and new finding. It's the source of the team's reports and artifacts, and the basis of a proposed AI pilot to capture the knowledge of experts nearing retirement.
 
 #### Identified 17 problems that recur across NASA organizations, with roadmaps and 59 improvement findings
 
@@ -62,7 +81,7 @@ For a NASA research effort simulating the International Space Station's 4-bed CO
 
 ### Independent Software & AI Projects — Huntsville, AL
 
-*Designer & Developer (personal projects) · 2026 – Present*
+*Designer & Developer (personal projects) · Ongoing*
 
 [Role summary] Self-directed products, each taken from idea to working release, that show end-to-end product delivery and practical engineering with AI coding agents.
 
@@ -70,9 +89,9 @@ For a NASA research effort simulating the International Space Station's 4-bed CO
 
 Based on my own writing workflow: a local-first writing app (your writing stays on your device) with offline speech input, real exports, and in-app feedback, now in public beta on desktop, iPhone, and iPad. → brainstormtracker.com
 
-#### CubCard: Behavior-support app for families and schools
+#### Smiley Star Card: a behavior-support app for families and schools
 
-Built "CubCard" app (working title) to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase, synced across devices, and used every day between home and school.
+Built to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase, synced across devices, and used every day between home and school.
 
 #### @vector-display: 6 open-source NPM packages for vector graphics
 
@@ -87,42 +106,24 @@ A portable AI-agent skill that defines a process for reverse-engineering and rec
 I've used it to rebuild 17 games so far, reproducing the original gameplay mechanics and pixel-perfect graphics, verified against MAME:
 
 * 9 vector games drawn with my @vector-display library:
-  
-  * Asteroids
-  
-  * Asteroids Deluxe
-  
-  * Tempest
-  
-  * Lunar Lander
-  
-  * Black Widow
-  
-  * Gravitar
-  
-  * Red Baron
-  
-  * Battlezone
-  
-  * Star Wars: The Arcade Game
-
+    * Asteroids
+    * Asteroids Deluxe
+    * Tempest
+    * Lunar Lander
+    * Black Widow
+    * Gravitar
+    * Red Baron
+    * Battlezone
+    * Star Wars: The Arcade Game
 * 8 pixel-based games:
-  
-  * Donkey Kong
-  
-  * Joust
-  
-  * Mario Bros.
-  
-  * Dig Dug
-  
-  * Carnival
-  
-  * Frogger
-  
-  * Space Invaders
-  
-  * Robotron: 2084
+    * Donkey Kong
+    * Joust
+    * Mario Bros.
+    * Dig Dug
+    * Carnival
+    * Frogger
+    * Space Invaders
+    * Robotron: 2084
 
 I've also revamped the Joust, Lunar Lander, and Asteroids graphics using an art style of my own.
 
@@ -177,17 +178,6 @@ Adobe Flex prototypes for the IAMD Common Warfighter Machine Interface, and simu
 #### Led the anomaly-tracking web portal
 
 A 3-person team that built and maintained the portal used across the Boeing GMD Program to track system anomalies found in testing. Won two TBE Presidential Awards for Outstanding Performance (2010).
-
-## Core knowledge & expertise (grid)
-
-- **Digital Transformation & UX:** Stakeholder interviews and discovery; process and workflow analysis; evidence-based problem definition; defining requirements with stakeholders; phased roadmaps; usability testing and UX review; prototyping in Figma and Adobe XD.
-- **Front-end & mobile:** React, TypeScript/JavaScript; Semantic UI, IBM Carbon, Material UI; Swift/UIKit and React Native; C++/Qt and Java Swing/FX for legacy systems.
-- **Data visualization:** D3, Plotly, NASA WorldWind, and custom charting.
-- **Back-end & data:** Python (Flask), Node.js, WebSockets; PostgreSQL, SQL Server, MongoDB; Linux; Microsoft Power Platform.
-- **AI:** Agentic coding tools (Claude Code, Hermes Agent, Pi, and others), matched to the task by tool, model, and deployment; commercial, cloud-hosted, and self-hosted models; LLM, multimodal, and vision APIs; AI-maintained knowledge bases; generative image, video, and audio production.
-- **Delivery practices:** Agile Scrum, Kanban, test-driven development; Docker, Git, GitHub, GitLab; Atlassian API automation; containerized deployment and single sign-on.
-- **Analysis & modeling:** MATLAB, Minitab, R, and SciPy for modeling and simulation.
-- **Communication:** Technical writing, tutorials, courses, and presentations; scripted, narrated explainer videos.
 
 ## Education (list)
 
