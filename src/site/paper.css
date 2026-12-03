@@ -187,7 +187,7 @@ body.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; backgr
 .rw-head h3 { font: 800 23px/1.15 var(--f-display); letter-spacing: -.01em; }
 .rw-meta { font: 700 13px/1.4 var(--f-body); letter-spacing: .05em; text-transform: uppercase; color: var(--teal-deep); margin-top: 5px; }
 .rw-dates { font: 800 16px/1.2 var(--f-display); color: var(--rust); white-space: nowrap; }
-.rw-sum { margin-top: 10px; font-size: 16.5px; line-height: 1.55; color: var(--ink-soft); max-width: 72ch; }
+.rw-sum { margin-top: 10px; font-size: 16.5px; line-height: 1.55; color: var(--ink-soft); padding-right: 10px; }
 .rw-items { margin-top: 12px; display: grid; gap: 2px; }
 .rw-item { border-radius: 3px; scroll-margin-top: calc(var(--nav-h) + 20px); }
 .rw-item summary { list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; padding: 9px 10px; border-radius: 3px; font: 700 16.5px/1.4 var(--f-body); }
