@@ -25,7 +25,7 @@ function ScrollOnNavigate() {
 export default function App() {
   useEffect(() => { document.body.classList.add("paper"); }, []);
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || "/"}>
       <div className="paper-site">
         <a className="btn primary skip" href="#main">Skip to content</a>
         <ScrollOnNavigate />

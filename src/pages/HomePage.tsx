@@ -5,6 +5,7 @@ import { Gallery } from "@/site/Gallery";
 import { HeroRotator } from "@/site/HeroRotator";
 import { HERO_COPY, HERO_COPY_CHOSEN, HERO_CREDS, HERO_KICKER, POST_ART } from "@/site/homeData";
 import { useTorn } from "@/site/useTorn";
+import { pub } from "@/site/pub";
 
 const fmtDate = (d: string) => { const [y, m] = d.split("-"); return new Date(+y, +m - 1).toLocaleString("en-US", { month: "short", year: "numeric" }); };
 
@@ -26,7 +27,7 @@ function NotebookStrip() {
         <div className={`posts${single ? " single" : ""}`}>
           {(single ? posts.slice(0, 1) : posts).map((p, i) => (
             <Link key={p.slug} className={`post ${i === 0 ? "lead" : i < 3 ? "side" : ""}`} to={`/blog/${p.slug}`}>
-              {POST_ART[p.slug] && <img src={POST_ART[p.slug]} alt="" loading="lazy" />}
+              {POST_ART[p.slug] && <img src={pub(POST_ART[p.slug])} alt="" loading="lazy" />}
               <div><small>{p.category} · {fmtDate(p.date)}</small><h3>{p.title}</h3><p>{p.description}</p></div>
             </Link>
           ))}

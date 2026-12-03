@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { CLOSE, EXT, FOOTER, navItems, type CloseAction } from "./content";
 import { ICONS } from "./icons";
 import { useTorn } from "./useTorn";
+import { pub } from "./pub";
 
 export function SiteNav() {
   return (
@@ -15,7 +16,7 @@ export function SiteNav() {
         </nav>
         <div className="ext">
           {EXT.map((e) => (
-            <a key={e.key} href={e.href} title={e.label} aria-label={e.label} {...(e.internal ? {} : { target: "_blank", rel: "noreferrer" })}>{ICONS[e.key]}</a>
+            <a key={e.key} href={e.internal ? pub(e.href) : e.href} title={e.label} aria-label={e.label} {...(e.internal ? {} : { target: "_blank", rel: "noreferrer" })}>{ICONS[e.key]}</a>
           ))}
         </div>
       </div>
@@ -25,7 +26,8 @@ export function SiteNav() {
 
 function ActionLink({ a }: { a: CloseAction }) {
   const cls = `btn${a.primary ? " primary" : ""}`;
-  return a.href.startsWith("/") && !a.href.endsWith(".pdf") ? <Link className={cls} to={a.href}>{a.label}</Link> : <a className={cls} href={a.href}>{a.label}</a>;
+  if (a.href.endsWith(".pdf")) return <a className={cls} href={pub(a.href)}>{a.label}</a>;
+  return a.href.startsWith("/") ? <Link className={cls} to={a.href}>{a.label}</Link> : <a className={cls} href={a.href}>{a.label}</a>;
 }
 
 /** The rust "Let's build something" card at the bottom of every page. The About page swaps its buttons

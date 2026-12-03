@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { HERO_SCENES, type HeroScene } from "./homeData";
+import { pub } from "./pub";
 
 const LAST_KEY = "hero-last";
 const store = {
@@ -30,10 +31,10 @@ export function HeroRotator() {
     const idx = fade ? 1 - frontRef.current : frontRef.current;
     const v = vids[idx].current;
     if (!v) return;
-    v.poster = `/media/hero/${sc.key}.jpg`;
+    v.poster = pub(`/media/hero/${sc.key}.jpg`);
     v.style.objectPosition = sc.pos || "";
     v.loop = !sc.then;
-    v.src = `/media/clip/hero/${sc.key}.mp4`;
+    v.src = pub(`/media/clip/hero/${sc.key}.mp4`);
     v.onended = sc.then ? () => { const n = HERO_SCENES.find((x) => x.key === sc.then); if (n) show(n, true); } : null;
     const swap = () => {
       if (fade) { frontRef.current = idx; setFront(idx); const old = vids[1 - idx].current; setTimeout(() => old?.pause(), 1500); }

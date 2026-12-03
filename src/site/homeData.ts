@@ -1,8 +1,12 @@
-/* Homepage card and hero data, generated 2026-12-02 from the approved comp
-   (cutpaper-site-comps-2026-11-25/shared/data.js, data-v2.js, clips-v2.js, hero-scenes.js).
-   Shelved projects (System77, Joust Resurrected, Asteroids p5) are left out. */
+/* Homepage card and hero data, first generated 2026-12-02 from the approved comp
+   (cutpaper-site-comps-2026-11-25/shared/data.js, data-v2.js, clips-v2.js, hero-scenes.js); edited by hand from here on.
+   Shelved projects (System77, Joust Resurrected, Asteroids p5) are left out.
+   Projects go live one at a time (Rick, 2026-12-02): only status "published" shows on the homepage.
+   Add ?drafts=1 to the URL to preview drafts, which are labeled "Draft". */
 
-export interface HomeProject { id: string; title: string; cat: string; date: string; desc: string; tags: string[]; featured: boolean; image: string; clip: string | null }
+export interface HomeProject { id: string; title: string; cat: string; date: string; desc: string; tags: string[]; featured: boolean; image: string; clip: string | null;
+  /** "draft" until Rick has reviewed or rewritten it; only "published" projects appear to visitors. */
+  status: "draft" | "published" }
 export interface HeroScene { key: string; theme: string; label: string; pos?: string; then?: string; handoff?: boolean }
 
 export const HOME_PROJECTS: HomeProject[] = [
@@ -20,7 +24,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": true,
   "image": "/media/card/p-hermes.jpg",
-  "clip": "/media/clip/card/p-hermes.mp4"
+  "clip": "/media/clip/card/p-hermes.mp4",
+  "status": "draft"
  },
  {
   "id": "local-llm-chat",
@@ -37,7 +42,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": true,
   "image": "/media/card/p-llm.jpg",
-  "clip": "/media/clip/card/p-llm.mp4"
+  "clip": "/media/clip/card/p-llm.mp4",
+  "status": "draft"
  },
  {
   "id": "nasa-proposal-estimator",
@@ -54,7 +60,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": true,
   "image": "/media/card/p-nasa.jpg",
-  "clip": "/media/clip/card/p-nasa.mp4"
+  "clip": "/media/clip/card/p-nasa.mp4",
+  "status": "draft"
  },
  {
   "id": "agentic-patterns-mvps",
@@ -70,7 +77,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-agentic.jpg",
-  "clip": "/media/clip/card/p-agentic.mp4"
+  "clip": "/media/clip/card/p-agentic.mp4",
+  "status": "draft"
  },
  {
   "id": "ux-critique-tool",
@@ -86,7 +94,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-ux.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  },
  {
   "id": "game-clawtroller",
@@ -103,7 +112,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-claw.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  },
  {
   "id": "hyperfocus-planner",
@@ -118,7 +128,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-hyper.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  },
  {
   "id": "inflation-calculator",
@@ -136,7 +147,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-inflation.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  },
  {
   "id": "es-vector-math",
@@ -152,7 +164,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-vector.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  },
  {
   "id": "motion-and-tween",
@@ -168,7 +181,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-tween.jpg",
-  "clip": "/media/clip/card/p-tween.mp4"
+  "clip": "/media/clip/card/p-tween.mp4",
+  "status": "draft"
  },
  {
   "id": "jira-python-book",
@@ -185,7 +199,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-jira.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  },
  {
   "id": "pomodoro-vscode",
@@ -201,7 +216,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-pomodoro.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  },
  {
   "id": "react-with-clean-architecture",
@@ -217,7 +233,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   ],
   "featured": false,
   "image": "/media/card/p-clean.jpg",
-  "clip": null
+  "clip": null,
+  "status": "draft"
  }
 ];
 
