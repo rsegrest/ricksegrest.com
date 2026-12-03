@@ -3,6 +3,8 @@
 export const FEATURES = {
   /** Services stays off at launch (2026-11-26); the page can be rewritten and switched on later. */
   services: false,
+  /** Homepage "From the notebook" strip: off for now (Rick, 2026-12-02) until new posts are planned and written. */
+  notebook: false,
 };
 
 export interface NavItem { label: string; to: string; feature?: keyof typeof FEATURES }
