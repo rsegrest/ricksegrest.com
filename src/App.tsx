@@ -1,6 +1,5 @@
+import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { NavBar } from "@/components/NavBar";
 import { HomePage } from "@/pages/HomePage";
 import { ResumePage } from "@/pages/ResumePage";
 import { AboutPage } from "@/pages/AboutPage";
@@ -9,48 +8,43 @@ import { BlogListPage } from "@/pages/BlogListPage";
 import { BlogPostPage } from "@/pages/BlogPostPage";
 import { ServicesPage } from "@/pages/ServicesPage";
 import { ServicesAgriculturePage } from "@/pages/ServicesAgriculturePage";
-import { GameOfLifeBackground } from "@/components/GameOfLifeBackground";
+import { FEATURES } from "@/site/content";
+import { ClosingCard, SiteFooter, SiteNav } from "@/site/SiteChrome";
+import "@/site/paper.css";
 
-function ConditionalBackground() {
-  const location = useLocation();
-  // Only show animated background on the homepage, not on blog or other pages
-  if (location.pathname === "/") return <GameOfLifeBackground />;
+/** New page: start at the top, unless the link points at an anchor (#gallery). */
+function ScrollOnNavigate() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0 });
+  }, [pathname, hash]);
   return null;
 }
 
-function AnimatedRoutes() {
-  const location = useLocation();
-
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Routes location={location}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/blog" element={<BlogListPage />} />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="/resume" element={<ResumePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/agriculture" element={<ServicesAgriculturePage />} />
-          <Route path="/project/:id" element={<ProjectPage />} />
-        </Routes>
-      </motion.div>
-    </AnimatePresence>
-  );
-}
-
 export default function App() {
+  useEffect(() => { document.body.classList.add("paper"); }, []);
   return (
     <BrowserRouter>
-      <ConditionalBackground />
-      <NavBar />
-      <AnimatedRoutes />
+      <div className="paper-site">
+        <a className="btn primary skip" href="#main">Skip to content</a>
+        <ScrollOnNavigate />
+        <SiteNav />
+        <main id="main">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/blog" element={<BlogListPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route path="/resume" element={<ResumePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            {FEATURES.services && <Route path="/services" element={<ServicesPage />} />}
+            {FEATURES.services && <Route path="/services/agriculture" element={<ServicesAgriculturePage />} />}
+            <Route path="/project/:id" element={<ProjectPage />} />
+          </Routes>
+        </main>
+        <ClosingCard />
+        <SiteFooter />
+      </div>
     </BrowserRouter>
   );
 }

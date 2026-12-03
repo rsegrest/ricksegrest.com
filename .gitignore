@@ -2,3 +2,5 @@ dist
 node_modules
 **/*/.DS_Store
 .vercel
+# Video is served from Blob storage in production (see the site plan). Keep local copies for previewing.
+/public/media/clip/
