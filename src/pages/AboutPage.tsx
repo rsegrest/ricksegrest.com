@@ -59,7 +59,7 @@ export function AboutPage() {
         <p className="ab-intro">Things I've built for myself and my family, on my own time.</p>
         <div className="fun">
           <article className="fun-card">
-            <div className="fun-art"><img src={pub("/media/about/bst-map.jpg")} alt="BrainStormTracker's card map: story notes on index cards, linked by threads" /></div>
+            <div className="fun-art"><img src={pub("/media/about/bst-sort.jpg")} alt="BrainStormTracker's Sort view: story notes on lined index cards" /></div>
             <div className="fun-body">
               <span className="tape">In public beta</span>
               <h3>BrainStormTracker</h3>
