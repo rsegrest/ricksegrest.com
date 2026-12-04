@@ -6,7 +6,7 @@ import R from "@/site/resumeData.json";
 import { useTorn } from "@/site/useTorn";
 
 /* The Resumé page, rendered entirely from src/site/resumeData.json, which scripts/build-resume-web.py generates from
-   content/resume/SegrestRickResume_v20261129_web.md. Overview first: each headline expands to its full description,
+   content/resume/SegrestRickResume_v20261204_web.md. Overview first: each headline expands to its full description,
    and closing it leaves the reader in place. /resume#<role>--<item> opens that item directly; opening an item writes
    its link to the address bar so it can be shared. */
 

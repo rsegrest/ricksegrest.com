@@ -15,7 +15,7 @@ Requires pandoc (~/.local/bin/pandoc or on PATH).
 import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "content/resume/SegrestRickResume_v20261129_web.md")
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "content/resume/SegrestRickResume_v20261204_web.md")
 OUT = os.path.join(ROOT, "src/site/resumeData.json")
 PANDOC = shutil.which("pandoc") or os.path.expanduser("~/.local/bin/pandoc")
 
