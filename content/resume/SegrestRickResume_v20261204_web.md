@@ -164,11 +164,11 @@ The Objective Simulation Framework, a CMMI Level 4 simulation suite written in J
 
 With the User Experience team: web-based interface prototypes for the IBCS (IAMD Battlespace Command System) and Ground Combat Vehicle programs, tested on-site at Fort Sill, OK; Fort Benning, GA; Minneapolis, MN; and Huntsville, AL.
 
-#### Timely Award for Unity3D UX prototype (2013)
+#### Built a Unity3D simulation and touch-screen prototype of a future combat vehicle
 
 **Awards (boxes):** Northrop Grumman Timely Award (2013)
 
-For a Unity3D simulation and touch-screen interface prototype of a future combat vehicle, user-tested at Fort Benning.
+A Unity3D simulation and touch-screen interface prototype of a future combat vehicle, user-tested at Fort Benning. It earned a Northrop Grumman Timely Award in 2013.
 
 #### Business-development tracking application
 
