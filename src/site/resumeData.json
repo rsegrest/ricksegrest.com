@@ -1,7 +1,7 @@
 {
  "source": "SegrestRickResume_v20261204_web.md",
- "sha256": "b37b06c4731b",
- "built": "2026-12-04 14:10",
+ "sha256": "d152bbdddc33",
+ "built": "2026-12-04 15:12",
  "title": "Senior Software Engineer — Multilayered & Full-Stack Development, UX, & Digital Transformation",
  "summary": "<p>I design and build applications for NASA, DoD, and aerospace programs, typically ones I conceive myself after finding a problem no existing tool solves. Twenty-plus years of multilayered and full-stack engineering in Python, JavaScript/TypeScript, SQL, C#, and Java came first; now AI coding agents speed up my work, used with the same rigor of testing, verification, and review.</p>\n<p>As a Subject Matter Expert in Digital Transformation and User Experience, I start by listening: stakeholder interviews and employees’ own experiences show the true nature of a problem.</p>\n<p>Then I design and build the application, system, or tool to solve the problem, explaining it in writing and sometimes video, then encourage adoption of the solution.</p>",
  "roles": [
@@ -97,8 +97,8 @@
      "html": "<p>Libraries for drawing and animating classic vector-display graphics in the browser: WebGL2 rendering, phosphor glow effects, a vector font, and 3D wireframes. Includes 19 original demos and a live, editable documentation guide.</p>"
     },
     {
-     "head": "AI-agent skill that reverse engineers classic arcade games and rebuilds them to run in the browser",
-     "id": "ai-agent-skill-that-reverse",
+     "head": "Arcade Game Reverse-Engineering and Reconstruction skill for AI agents",
+     "id": "arcade-game-reverse-engineering-reconstruction",
      "html": "<p>A portable AI-agent skill that defines a process for reverse-engineering and reconstructing arcade games, using the MAME emulator as the source of truth: 5 phases, 19 verifiable rules, and a one-command installation into any major agent harness. The rules exist so the agent can’t just produce something that looks right: every behavior is checked against the original running in MAME.</p>\n<p>I’ve used it to rebuild 17 games so far, reproducing the original gameplay mechanics and pixel-perfect graphics:</p>\n<ul>\n<li>9 vector games drawn with my @vector-display library:\n<ul>\n<li>Asteroids</li>\n<li>Asteroids Deluxe</li>\n<li>Tempest</li>\n<li>Lunar Lander</li>\n<li>Black Widow</li>\n<li>Gravitar</li>\n<li>Red Baron</li>\n<li>Battlezone</li>\n<li>Star Wars: The Arcade Game</li>\n</ul></li>\n<li>8 pixel-based games:\n<ul>\n<li>Donkey Kong</li>\n<li>Joust</li>\n<li>Mario Bros.</li>\n<li>Dig Dug</li>\n<li>Carnival</li>\n<li>Frogger</li>\n<li>Space Invaders</li>\n<li>Robotron: 2084</li>\n</ul></li>\n</ul>\n<p>I’ve also revamped the Joust, Lunar Lander, and Asteroids graphics using an art style of my own.</p>"
     }
    ],

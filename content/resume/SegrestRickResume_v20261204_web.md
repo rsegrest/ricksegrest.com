@@ -100,7 +100,7 @@ Conceived to meet a need in my own family: it turns paper behavior cards into a 
 
 Libraries for drawing and animating classic vector-display graphics in the browser: WebGL2 rendering, phosphor glow effects, a vector font, and 3D wireframes. Includes 19 original demos and a live, editable documentation guide.
 
-#### AI-agent skill that reverse engineers classic arcade games and rebuilds them to run in the browser
+#### Arcade Game Reverse-Engineering and Reconstruction skill for AI agents
 
 A portable AI-agent skill that defines a process for reverse-engineering and reconstructing arcade games, using the MAME emulator as the source of truth: 5 phases, 19 verifiable rules, and a one-command installation into any major agent harness. The rules exist so the agent can't just produce something that looks right: every behavior is checked against the original running in MAME.
 
