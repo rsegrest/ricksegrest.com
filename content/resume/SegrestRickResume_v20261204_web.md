@@ -63,13 +63,19 @@ I reviewed every one of the team's repositories with AI tooling, logging 297 iss
 
 #### Led a 5-person team that shipped a simulation GUI in 8 weeks
 
+**Awards (boxes):** NASA MSFC Team Innovation Award (2025)
+
 For NASA's Advanced Concepts Office, under an end-of-fiscal-year surge: an alpha graphical interface for a multidisciplinary design, analysis, and optimization simulation. It let subject matter experts who aren't programmers use the tool and ended the need for week-long training sessions. The work contributed to a NASA MSFC Team Innovation Award (2025) for "innovation and advancement of system-of-systems analysis methods applied to multi-element human exploration architectures."
 
 #### Created and taught two courses on React and DevOps
 
+**Awards (boxes):** Selected for 2023 Jacobs Mentoring Program
+
 Courses for the Jacobs Mentoring Peers Program: *Introduction to React Web Application Development* and *Streamlining DevOps*. A 2023 TIPI grant then funded a 100-page internal tutorial book, completed in early 2024, to spread the knowledge across NASA teams. I was also selected for the 2023 Jacobs Mentoring Program.
 
 #### Interface work for an ISS CO₂ scrubber digital twin
+
+**Awards (boxes):** NASA Group Achievement Award (2024)
 
 For a NASA research effort simulating the International Space Station's 4-bed CO₂ scrubber. I presented the interface work at Jacobs' MSFC center-wide Program Review (September 2023), and the team received a NASA Group Achievement Award in 2024.
 
@@ -80,7 +86,7 @@ For a NASA research effort simulating the International Space Station's 4-bed CO
 - Recreated and modernized THOR, a legacy application for searching and reporting on the Huntsville Operations Support Center's library of ISS payload data.
 - Built three Atlassian Jira/Confluence automation tools that replaced manual reporting.
 
-**Recognition (list):** NASA MSFC Team Innovation Award (Fall 2025) · NASA Group Achievement Award, ISS CO₂ scrubber digital twin (2024) · Spot Bonus for support of multiple NASA teams (April 2024) · Selected for the 2023 Jacobs Mentoring Program · Extra Miler Award (April 2023)
+**Recognition (list):** Spot Bonus for support of multiple NASA teams (April 2024) · Extra Miler Award (April 2023)
 
 ### Independent Software & AI Projects — Huntsville, AL
 
@@ -160,6 +166,8 @@ With the User Experience team: web-based interface prototypes for the IBCS (IAMD
 
 #### Timely Award for Unity3D UX prototype (2013)
 
+**Awards (boxes):** Northrop Grumman Timely Award (2013)
+
 For a Unity3D simulation and touch-screen interface prototype of a future combat vehicle, user-tested at Fort Benning.
 
 #### Business-development tracking application
@@ -177,6 +185,8 @@ The team's database and web interface for tracking stakeholder contacts across 6
 Adobe Flex prototypes for the IAMD Common Warfighter Machine Interface, and simulation components integrated in Boeing's real-time Prime Consolidated Integration Lab. I also helped plan and lead a C# and WPF prototype for a ruggedized handheld PC used for OSHA and environmental audits.
 
 #### Led the anomaly-tracking web portal
+
+**Awards (boxes):** Two TBE Presidential Awards (2010)
 
 A 3-person team that built and maintained the portal, written in ColdFusion, SQL, and JavaScript, used across the Boeing GMD Program to track system anomalies found in testing. Won two TBE Presidential Awards for Outstanding Performance (2010).
 

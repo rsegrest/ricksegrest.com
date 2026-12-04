@@ -109,7 +109,12 @@ export function ResumePage() {
                   <div className="rw-items">
                     {r.items.map((i) => (
                       <details className="rw-item" id={`${r.id}--${i.id}`} key={i.id} onToggle={onToggle}>
-                        <summary><span className="rw-plus" aria-hidden="true" /><span {...html(i.head)} /></summary>
+                        <summary>
+                          <span className="rw-plus" aria-hidden="true" />
+                          <span className="rw-head-text"><span {...html(i.head)} />
+                            {i.awards.length > 0 && <span className="rw-item-awards">{i.awards.map((a, k) => <span className="award" key={k} {...html(a)} />)}</span>}
+                          </span>
+                        </summary>
                         <div className="rw-detail" {...html(i.html)} />
                       </details>
                     ))}

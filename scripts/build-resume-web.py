@@ -99,7 +99,10 @@ for block in re.split(r"^### ", sections.get("experience", ""), flags=re.M)[1:]:
     body = re.sub(r"^\*\*Recognition \(list\):\*\*.*$", "", body, flags=re.M)
     for it in re.split(r"^#### ", body, flags=re.M)[1:]:
         h, _, d = it.partition("\n")
-        role["items"].append({"head": inline(h.strip()), "id": slug(h), "html": md(d)})
+        ma = re.search(r"^\*\*Awards \(boxes\):\*\*\s*(.+)$", d, re.M)  # shown under the headline, without expanding
+        d = re.sub(r"^\*\*Awards \(boxes\):\*\*.*$", "", d, flags=re.M)
+        role["items"].append({"head": inline(h.strip()), "id": slug(h), "html": md(d),
+                              "awards": [inline(x) for x in ma.group(1).split(" · ")] if ma else []})
     roles.append(role)
 data["roles"] = roles
 
