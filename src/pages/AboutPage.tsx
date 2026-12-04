@@ -35,9 +35,7 @@ export function AboutPage() {
                 <p className="eyebrow" style={{ marginTop: 14 }}>Digital Transformation &amp; UX · Software Engineering · Huntsville, Alabama</p>
               </div>
               <div>
-                <p className="lede">I design and build applications, typically ones I conceive myself after finding a problem no existing tool solves.</p>
-                <p className="sub">At work, that means NASA engineering teams. The rest of this page is about the rest of my life, where the same habit shows up in apps for my own family and my own work.</p>
-              </div>
+                <p className="lede">I design and build applications, typically ones I conceive myself after finding a problem no existing tool solves.</p>              </div>
             </div>
           </div>
         </div>
