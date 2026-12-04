@@ -9,18 +9,18 @@ Buttons: **Download PDF** · **Email me** · **More about me**
 
 ## Summary
 
-Subject Matter Expert in Digital Transformation and User Experience, and Senior Software Engineer with 20+ years building tools that solve real problems for complex aerospace, scientific, and defense organizations. I start by listening: gathering stakeholders' challenges and using employees' own experiences as evidence to find the true nature of a problem. Then I propose practical solutions, grounded in hands-on full-stack development and fluency with agentic AI and media generation tools, explain them in writing and video so everyone understands both the problem and the fix, and stay to help implement it and get it adopted.
+Subject Matter Expert in Digital Transformation and User Experience, and Senior Software Engineer with 20+ years building tools that solve real problems for complex aerospace, scientific, and defense organizations. I start by listening, researching, and understanding: gathering stakeholders' challenges and using employees' own experiences as evidence to find the true nature of a problem. Then I propose practical solutions, grounded in hands-on full-stack development and fluency with agentic AI and media generation, explain the problems and solutions in writing and video so that users and stakeholders fully understand them, then implement the improvements and promote their adoption.
 
 ## Core knowledge & expertise (grid)
 
-- **Digital Transformation & UX:** Stakeholder interviews and discovery; process and workflow analysis; evidence-based problem definition; defining requirements with stakeholders; phased roadmaps; usability testing and UX review; prototyping in Figma and Adobe XD.
+- **Digital Transformation & UX:** Stakeholder interviews and discovery; process and workflow analysis; evidence-based problem definition; defining requirements with stakeholders; phased roadmaps; tool and application development; UX analysis and testing; GUI prototyping in Figma and Adobe XD.
 - **Front-end & mobile:** React, TypeScript/JavaScript; Semantic UI, IBM Carbon, Material UI; Swift/UIKit and React Native; C++/Qt and Java Swing/FX for legacy systems.
 - **Data visualization:** D3, Plotly, NASA WorldWind, and custom charting.
-- **Back-end & data:** Python (Flask), Node.js, WebSockets; PostgreSQL, SQL Server, MongoDB; Linux; Microsoft Power Platform.
-- **AI:** Agentic coding tools (Claude Code, Hermes Agent, Pi, and others), matched to the task by tool, model, and deployment; commercial, cloud-hosted, and self-hosted models; LLM, multimodal, and vision APIs; AI-maintained knowledge bases; generative image, video, and audio production.
-- **Delivery practices:** Agile Scrum, Kanban, test-driven development; Docker, Git, GitHub, GitLab; Atlassian API automation; containerized deployment and single sign-on.
+- **Back-end & data:** Web server configuration and administration; relational and NoSQL database design and administration; Python (Flask), Node.js, WebSockets; PostgreSQL, SQL Server, MongoDB; Linux; Microsoft Power Platform.
+- **AI:** Agentic coding processes, tools, and harnesses (Claude Code, Hermes Agent, Pi, and others); AI tool and model capabilities and AI-based feature design, with commercial, cloud-hosted, and self-hosted models; LLM, multimodal, and vision APIs in applications; AI-maintained knowledge bases (such as LLM-Wiki); generative image, graphics, video, and audio production.
+- **Delivery practices:** Agile Scrum, Kanban, test-driven development; Docker, Git, GitHub, GitLab; Atlassian API and CI/CD automation; containerized deployment and single sign-on.
 - **Analysis & modeling:** MATLAB, Minitab, R, and SciPy for modeling and simulation.
-- **Communication:** Technical writing, tutorials, courses, and presentations; scripted, narrated explainer videos.
+- **Communication:** Technical writing, tutorials, courses, and presentations; scripted, narrated explainer videos; past marketing experience.
 
 ## Experience
 
@@ -28,7 +28,7 @@ Subject Matter Expert in Digital Transformation and User Experience, and Senior 
 
 *Subject Matter Expert & Senior Software Engineer · 2019 – Present*
 
-[Role summary] Full-time Subject Matter Expert on the Digital Transformation Team for NASA's Materials & Processes (EM) directorate, interviewing branches to find inefficiencies and improving processes, communication, and coordination by building or deploying tools; earlier work across advanced concepts, digital-twin, and flight-software teams.
+[Role summary] Full-time Subject Matter Expert on the Digital Transformation Team for NASA's Materials & Processes (EM) directorate, interviewing branches to find and document inefficiencies and improving processes, communication, and coordination by building or deploying tools; earlier work across advanced concepts, digital-twin, and flight-software teams.
 
 #### Built a cost-estimating system with its key stakeholder, replacing error-prone spreadsheets
 
@@ -36,11 +36,11 @@ PRICE (Project Requirements and Integrated Cost Estimator) replaces an offline-s
 
 #### Built a schedule-status dashboard for leaders across Marshall Space Flight Center
 
-A dashboard application that reads schedules and project plans from Microsoft Project and Primavera P6 and reports the most recent available status to leaders in different buildings across Marshall Space Flight Center. Each project is classified as ahead of schedule, on time, behind schedule, or blocked, and the dashboard shows the reported reasons for delays and the causes of blocked projects.
+A dashboard, shown on monitors installed in EM's labs, that reads schedules and project plans from Microsoft Project and Primavera P6 and reports the most recent available status to leaders in buildings across Marshall Space Flight Center. Each project is classified as ahead of schedule, on time, behind schedule, or blocked, and the dashboard shows the reported reasons for delays and the causes of blocked projects.
 
 #### Conceived and built the Recertification Queue Monitor for the Hydrogen Test Facility
 
-An application that keeps track of components that must be recertified, so that systems aren't taken offline because a recertification was overlooked. I conceived it from interviews with the Hydrogen Test Facility team about their pain points, then developed it.
+A second lab dashboard, which tracks each component's recertification timeline so that work isn't delayed because a recertification was overlooked. I conceived it from interviews with the Hydrogen Test Facility team about their pain points, then developed it.
 
 #### Created and maintain the knowledge base for NASA EM's Digital Transformation Team
 
@@ -60,7 +60,7 @@ Logged 297 issues (14 critical, 43 high), wrote AI-assistant onboarding files fo
 
 #### Led a 5-person team that shipped a simulation GUI in 8 weeks
 
-For NASA's Advanced Concepts Office, under a fiscal-year surge: an alpha graphical interface for a multidisciplinary design, analysis, and optimization simulation. It let engineers who don't write Python use the tool and ended the week-long training sessions that busy simulation developers had been running. The work contributed to a NASA MSFC Team Innovation Award (2025).
+For NASA's Advanced Concepts Office, under an end-of-fiscal-year surge: an alpha graphical interface for a multidisciplinary design, analysis, and optimization simulation. It let subject matter experts who aren't programmers use the tool and ended the need for week-long training sessions. The work contributed to a NASA MSFC Team Innovation Award (2025).
 
 #### Created and taught courses, and wrote a 100-page tutorial book
 
@@ -87,11 +87,11 @@ For a NASA research effort simulating the International Space Station's 4-bed CO
 
 #### BrainStormTracker: a writing and productivity app, from first commit to public beta in about a week
 
-Based on my own writing workflow: a local-first writing app (your writing stays on your device) with offline speech input, real exports, and in-app feedback, now in public beta on desktop, iPhone, and iPad. → brainstormtracker.com
+Based on my own writing workflow: a local-first writing app that works offline (your writing stays on your device), with offline speech input, exports in multiple formats, and in-app user feedback for ongoing improvement, now in public beta on desktop, iPhone, and iPad. → [brainstormtracker.com](https://brainstormtracker.com)
 
 #### Smiley Star Card: a behavior-support app for families and schools
 
-Built to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase, synced across devices, and used every day between home and school.
+Built to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase for iOS, Android, and the web, synced across devices, and used every day between home and school.
 
 #### @vector-display: 6 open-source NPM packages for vector graphics
 

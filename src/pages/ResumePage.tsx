@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { CONTACT_HREF } from "@/site/content";
 import { pub } from "@/site/pub";
 import R from "@/site/resumeData.json";
@@ -33,6 +33,15 @@ export function ResumePage() {
   const { hash } = useLocation();
   const root = useRef<HTMLDivElement>(null);
   const [allOpen, setAllOpen] = useState(false);
+  const navigate = useNavigate();
+
+  // Links to posts and projects in the generated HTML carry data-route; follow them inside the app, without a reload.
+  const onLink = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-route]");
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigate(a.dataset.route!);
+  };
 
   const items = () => [...(root.current?.querySelectorAll<HTMLDetailsElement>(".rw-item") ?? [])];
   const sync = () => setAllOpen(items().length > 0 && items().every((d) => d.open));
@@ -74,7 +83,7 @@ export function ResumePage() {
         </div>
       </section>
 
-      <div className="wrap" style={{ maxWidth: 1080 }} ref={root}>
+      <div className="wrap" style={{ maxWidth: 1080 }} ref={root} onClick={onLink}>
         <div className="actions" style={{ marginTop: 30 }}>
           <a className="btn primary" href={pub("/resume.pdf")}>{Icon.download} Download PDF</a>
           <a className="btn on-dark" href={CONTACT_HREF}>{Icon.mail} Email me</a>
