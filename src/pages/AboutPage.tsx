@@ -71,7 +71,7 @@ export function AboutPage() {
             </div>
           </article>
           <article className="fun-card">
-            <div className="fun-art fun-art-ssc" aria-hidden="true"><i /><i /><i /></div>
+            <div className="fun-art"><img src={pub("/media/about/ssc-home-card.jpg")} alt="Smiley Star Card's Home Card: a child's morning routine rated with stars, faces, and triangles" /></div>
             <div className="fun-body">
               <span className="tape teal">In daily use</span>
               <h3>Smiley Star Card</h3>
