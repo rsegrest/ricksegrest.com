@@ -80,7 +80,7 @@ For a NASA research effort simulating the International Space Station's 4-bed CO
 - Recreated and modernized THOR, a legacy application for searching and reporting on the Huntsville Operations Support Center's library of ISS payload data.
 - Built three Atlassian Jira/Confluence automation tools that replaced manual reporting.
 
-**Recognition (list):** Spot Bonus for support of multiple NASA teams (April 2024) · Extra Miler Award (April 2023)
+**Recognition (list):** NASA MSFC Team Innovation Award (Fall 2025) · NASA Group Achievement Award, ISS CO₂ scrubber digital twin (2024) · Spot Bonus for support of multiple NASA teams (April 2024) · Selected for the 2023 Jacobs Mentoring Program · Extra Miler Award (April 2023)
 
 ### Independent Software & AI Projects — Huntsville, AL
 
