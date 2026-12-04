@@ -21,7 +21,6 @@ const SNAPS = [
 
 export function AboutPage() {
   const band = useTorn<HTMLDivElement>("about-band", ["top", "bottom"], 12);
-  const sheet = useTorn<HTMLElement>("about-sheet", ["top"], 10);
 
   return (
     <div className="about-page">
@@ -41,17 +40,9 @@ export function AboutPage() {
         </div>
       </section>
 
-      <div className="wrap narrow">
-        <div className="sheet-wrap">
-          <article className="sheet grain" ref={sheet}>
-            <div className="ab-prose">
-              <p className="ab-big">By day, I'm a Subject Matter Expert on the Digital Transformation Team of NASA's Materials &amp; Processes directorate. I start by listening: stakeholder interviews and employees' own experiences show the true nature of a problem.</p>
-              <p>Then I design and build the application, system, or tool that solves it, explain it in writing and sometimes video, and help people adopt it. Twenty-plus years of multilayered and full-stack engineering in Python, JavaScript/TypeScript, SQL, C#, and Java came first; now AI coding agents speed up my work, used with the same rigor of testing, verification, and review.</p>
-              <p>I earned a BFA in Visual Communication before my computer science degrees, and I still care how things look. When something at home needs fixing, I usually end up building an app for it, like the two below.</p>
-              <p className="ab-cta"><Link className="btn primary" to="/resume">{Icon.arrow} Read my resumé</Link><span>The work history, projects, and skills are all there.</span></p>
-            </div>
-          </article>
-        </div>
+      {/* The intro text is being rewritten; until then, only the resumé link sits here. */}
+      <div className="wrap ab-resume">
+        <Link className="btn primary" to="/resume">{Icon.arrow} Read my resumé</Link>
       </div>
 
       <section className="wrap ab-sec" aria-label="Fun projects">
