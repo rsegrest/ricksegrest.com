@@ -47,7 +47,7 @@ export function HomePage() {
         <div className="band-wrap">
           <div className="band grain" ref={band}>
             <div className="wrap">
-              <div><h1>Rick <em>Segrest</em></h1><p className="kicker">{HERO_KICKER}</p></div>
+              <div><h1><em style={{ marginRight: ".1em" }}>Rick</em> Segrest</h1><p className="kicker">{HERO_KICKER}</p></div>
               <div>
                 <p className="sentence">{copy.head}</p>
                 <p className="sub">{copy.sub}</p>
