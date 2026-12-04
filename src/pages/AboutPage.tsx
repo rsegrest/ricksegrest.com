@@ -34,7 +34,8 @@ export function AboutPage() {
                 <p className="eyebrow" style={{ marginTop: 14 }}>Digital Transformation &amp; UX · Software Engineering · Huntsville, Alabama</p>
               </div>
               <div>
-                <p className="lede">I design and build applications that solve specific problems.</p>              </div>
+                <p className="lede">I design and build applications that solve specific problems.</p>
+              </div>
             </div>
           </div>
         </div>
