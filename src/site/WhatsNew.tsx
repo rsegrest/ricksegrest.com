@@ -13,23 +13,38 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 const ext = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>;
 const play = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>;
 
-function Player({ video, onClose }: { video: Video; onClose: () => void }) {
+/** What the player shows: one episode, or a whole series from `index` on ("Play All"). */
+type Playing = { videos: Video[]; index: number; series?: { name: string; list: string } };
+
+const listId = (url: string) => new URL(url).searchParams.get("list") ?? "";
+
+function Player({ playing, onClose }: { playing: Playing; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [index, setIndex] = useState(playing.index);
   useEffect(() => { ref.current?.showModal(); }, []);
+  const video = playing.videos[index];
+  const all = playing.series;
+  // A whole series on YouTube plays as its playlist (YouTube moves from episode to episode). Local copies advance on "ended".
+  const src = all
+    ? `https://www.youtube-nocookie.com/embed/${video.youtube}?list=${all.list}&autoplay=1&rel=0&cc_load_policy=1`
+    : `https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&cc_load_policy=1`;
+  const next = all && index < playing.videos.length - 1 ? () => setIndex(index + 1) : undefined;
   return (
-    <dialog ref={ref} className="vplayer" onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()} aria-label={video.title}>
+    <dialog ref={ref} className="vplayer" onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()} aria-label={all ? `${all.name}, all episodes` : video.title}>
       <div className="vp-frame">
         {video.youtube && !LOCAL ? (
-          <iframe src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&cc_load_policy=1`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />
+          <iframe src={src} title={all ? all.name : video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />
         ) : (
-          <video controls autoPlay playsInline poster={pub(`/media/videos/${video.id}.jpg`)}>
+          <video key={video.id} controls autoPlay playsInline poster={pub(`/media/videos/${video.id}.jpg`)} onEnded={next}>
             <source src={`${LOCAL}${video.id}.mp4`} type="video/mp4" />
             <track kind="captions" src={`${LOCAL}${video.id}.vtt`} srcLang="en" label="English" />
           </video>
         )}
       </div>
       <div className="vp-bar">
-        <span><small>{video.series} · Episode {video.episode}</small><b>{video.title}</b></span>
+        {all && video.youtube && !LOCAL
+          ? <span><small>Playing all {playing.videos.length} episodes</small><b>{all.name}</b></span>
+          : <span><small>{video.series} · Episode {video.episode}</small><b>{video.title}</b></span>}
         <button className="btn on-dark" onClick={() => ref.current?.close()}>Close</button>
       </div>
     </dialog>
@@ -37,7 +52,7 @@ function Player({ video, onClose }: { video: Video; onClose: () => void }) {
 }
 
 export function WhatsNew() {
-  const [open, setOpen] = useState<Video | null>(null);
+  const [open, setOpen] = useState<Playing | null>(null);
   const [story, setStory] = useState(false);
 
   return (
@@ -70,7 +85,7 @@ export function WhatsNew() {
           <div className="work-blurb">{WORK_BLURB.map((p, i) => <p key={i}>{p}</p>)}</div>
           {VIDEO_SERIES.map((s) => (
             <div className="vseries" key={s.name}>
-              <h3>{s.name} <span>{s.intro}</span><a className="vyt" href={s.playlist} target="_blank" rel="noreferrer">{ICONS.youtube} Watch on YouTube</a></h3>
+              <h3>{s.name} <span>{s.intro}</span><a className="vyt" href={`https://www.youtube.com/watch?v=${s.videos[0].youtube}&list=${listId(s.playlist)}`} target="_blank" rel="noreferrer">{ICONS.youtube} Watch on YouTube</a></h3>
               <div className="vgrid">
                 {s.videos.map((v) => {
                   const inner = (
@@ -84,15 +99,21 @@ export function WhatsNew() {
                     </>
                   );
                   return playable(v)
-                    ? <button className="vcard" key={v.id} onClick={() => setOpen(v)} aria-label={`Play ${v.title}, ${mmss(v.seconds)}`}>{inner}</button>
+                    ? <button className="vcard" key={v.id} onClick={() => setOpen({ videos: s.videos, index: s.videos.indexOf(v) })} aria-label={`Play ${v.title}, ${mmss(v.seconds)}`}>{inner}</button>
                     : <div className="vcard" key={v.id}>{inner}</div>;
                 })}
               </div>
+              {s.videos.every(playable) && (
+                <div className="vall">
+                  <button className="btn primary" onClick={() => setOpen({ videos: s.videos, index: 0, series: { name: s.name, list: listId(s.playlist) } })}>{play} Play All</button>
+                  <span>{s.videos.length} episodes · {mmss(s.videos.reduce((n, v) => n + v.seconds, 0))}</span>
+                </div>
+              )}
             </div>
           ))}
         </div>
       </div>
-      {open && <Player video={open} onClose={() => setOpen(null)} />}
+      {open && <Player playing={open} onClose={() => setOpen(null)} />}
     </section>
   );
 }

@@ -321,6 +321,8 @@ body.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; backgr
 .news .vseries h3 .vyt:hover { color: inherit; text-decoration: underline; }
 .news .vseries h3 .vyt svg { width: 18px; height: 18px; }
 .news .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.news .vall { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
+.news .vall span { font-size: 15px; color: var(--on-stage-soft); }
 .news .vcard { display: grid; grid-template-rows: auto 1fr; text-align: left; background: var(--cream-hi); color: var(--ink); border: 0; padding: 0; border-radius: 3px; overflow: hidden; box-shadow: var(--lift); transition: transform .2s; }
 .news button.vcard:hover { transform: rotate(-.6deg) translateY(-3px); }
 .news .vposter { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--teal-deep); }
