@@ -1,3 +1,4 @@
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
@@ -13,22 +14,7 @@ export function ProjectPage() {
   const { projects } = useGallery();
   const project = projects.find((p) => p.id === id);
 
-  if (!project) {
-    return (
-      <div className="ambient relative min-h-screen">
-        <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center">
-          <h1 className="font-display text-3xl font-bold text-white">Project not found</h1>
-          <p className="mt-2 text-[var(--color-fg-muted)]">The project "{id}" doesn't exist.</p>
-          <button
-            onClick={() => navigate("/")}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/20"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to Gallery
-          </button>
-        </div>
-      </div>
-    );
-  }
+  if (!project) return <NotFoundPage kind="project" id={id ?? ""} />;
 
   return (
     <div className="ambient relative min-h-screen">

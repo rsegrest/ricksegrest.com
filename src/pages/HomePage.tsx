@@ -5,6 +5,7 @@ import { Gallery } from "@/site/Gallery";
 import { HeroRotator } from "@/site/HeroRotator";
 import { HERO_COPY, HERO_COPY_CHOSEN, HERO_CREDS, HERO_KICKER, POST_ART } from "@/site/homeData";
 import { useTorn } from "@/site/useTorn";
+import { WhatsNew } from "@/site/WhatsNew";
 import { pub } from "@/site/pub";
 
 const fmtDate = (d: string) => { const [y, m] = d.split("-"); return new Date(+y, +m - 1).toLocaleString("en-US", { month: "short", year: "numeric" }); };
@@ -58,6 +59,7 @@ export function HomePage() {
         </div>
         <div className="wrap"><p className="creds">{HERO_CREDS.map((c) => <span key={c}>{c}</span>)}</p></div>
       </section>
+      {!FEATURES.notebook && <WhatsNew />}
       <Gallery />
       {FEATURES.notebook && <NotebookStrip />}
     </>

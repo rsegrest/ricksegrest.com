@@ -7,7 +7,7 @@
     "dev": "vite --host --port 3010",
     "build": "vite build",
     "preview": "vite preview --host --port 3010",
-    "preview:lan": "vite build --base /site/ --outDir /var/samba/cutpaper-site-comps-2026-11-25/site --emptyOutDir",
+    "preview:lan": "VITE_LOCAL_VIDEOS=/site/media/videos-local/ vite build --base /site/ --outDir /var/samba/cutpaper-site-comps-2026-11-25/site --emptyOutDir && scripts/lan-videos.sh",
     "resume:web": "python3 scripts/build-resume-web.py"
   },
   "dependencies": {

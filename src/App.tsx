@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { HomePage } from "@/pages/HomePage";
 import { ResumePage } from "@/pages/ResumePage";
 import { AboutPage } from "@/pages/AboutPage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProjectPage } from "@/pages/ProjectPage";
 import { BlogListPage } from "@/pages/BlogListPage";
 import { BlogPostPage } from "@/pages/BlogPostPage";
@@ -40,6 +41,7 @@ export default function App() {
             {FEATURES.services && <Route path="/services" element={<ServicesPage />} />}
             {FEATURES.services && <Route path="/services/agriculture" element={<ServicesAgriculturePage />} />}
             <Route path="/project/:id" element={<ProjectPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <ClosingCard />
