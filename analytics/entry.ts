@@ -17,7 +17,7 @@ import { AnalyticsExtensions, SessionReplayExtensions } from "posthog-js/dist/ex
 
 // The project API key (starts with phc_). It is public by design: it can only send events, not read them.
 // Never put a personal API key (phx_) here.
-const KEY = "";
+const KEY = "phc_ztLLfiay6PrpZYqDzhDsQvkuH5kGEw6EPmJKfDQ926Xg";
 const HOST = "https://us.i.posthog.com";
 
 const SITES = /(^|\.)(ricksegrest|brainstormtracker|smileystarcard)\.com$/;
