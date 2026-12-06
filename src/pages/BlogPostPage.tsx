@@ -48,7 +48,7 @@ export function BlogPostPage() {
     ? <Link className="back" to="/blog">{Icon.back} All posts</Link>
     : post.category === "Travel"
       ? <a className="back" href={pub("/globe/")}>{Icon.back} Back to the travel map</a>
-      : <Link className="back" to="/">{Icon.back} Back to the gallery</Link>;
+      : <Link className="back" to="/">{Icon.back} Back to the home page</Link>;
 
   return (
     <div className="post-page">

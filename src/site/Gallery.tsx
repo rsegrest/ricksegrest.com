@@ -74,14 +74,9 @@ export function Gallery() {
   const filtered = !!(q || cat || tags.length);
   const toggleTag = (t: string) => setTags((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
 
-  if (!projects.length) {
-    return (
-      <section className="wrap" id="gallery" aria-label="Gallery">
-        <div className="gal-head"><h2>Gallery</h2></div>
-        <p className="empty">New projects are on their way. In the meantime, the <Link to="/resume">resumé</Link> has the full story.</p>
-      </section>
-    );
-  }
+  // No published projects yet: leave the section out entirely (Rick, 2026-12-06); "What's new" carries the homepage
+  // until projects are published, and the gallery reappears on its own with the first one.
+  if (!projects.length) return null;
 
   return (
     <>

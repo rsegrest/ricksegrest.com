@@ -12,7 +12,7 @@ export function NotFoundPage({ kind = "page", id = "" }: { kind?: "page" | "post
         <h2>This page blew off the table.</h2>
         <p>{kind === "page" ? "There’s nothing at this address." : `The ${kind} “${id}” doesn’t exist.`}</p>
         <div className="actions" style={{ justifyContent: "center" }}>
-          <Link className="btn primary" to="/">← Back to the gallery</Link>
+          <Link className="btn primary" to="/">← Back to the home page</Link>
         </div>
       </div>
     </section>

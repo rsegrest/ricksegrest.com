@@ -12,7 +12,7 @@ export const FEATURES = {
 
 export interface NavItem { label: string; to: string; feature?: keyof typeof FEATURES }
 export const NAV: NavItem[] = [
-  { label: "Gallery", to: "/" },
+  { label: "Home", to: "/" },
   { label: "Blog", to: "/blog", feature: "blog" },
   { label: "Services", to: "/services", feature: "services" },
   { label: "Resumé", to: "/resume" },
@@ -33,7 +33,7 @@ export const EXT: { key: ExtKey; label: string; href: string; internal?: boolean
 export const CONTACT_HREF = "mailto:rsegrest77+ghpg@gmail.com?subject=Let%27s%20work%20together";
 
 export const HERO_ACTIONS: { label: string; href: string; primary?: boolean; feature?: keyof typeof FEATURES }[] = [
-  { label: "See My Work", href: "#gallery", primary: true },
+  { label: "See My Work", href: "#whats-new", primary: true },
   { label: "Read the Blog", href: "/blog", feature: "blog" },
   { label: "Contact Me", href: CONTACT_HREF },
 ];

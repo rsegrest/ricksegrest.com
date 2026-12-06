@@ -306,7 +306,7 @@ body.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; backgr
 .nf p { color: var(--ink-soft); margin: 10px 0 22px; }
 
 /* what's new (homepage, in place of the blog strip for now) */
-.news { margin-top: 64px; }
+.news { margin-top: 64px; scroll-margin-top: calc(var(--nav-h) + 16px); }
 .news .fun-body .headline { font: 700 19px/1.25 var(--f-display); color: var(--rust); }
 .news .story-toggle { background: none; border: 0; padding: 0; font: 700 15px/1.4 var(--f-body); color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
 .news .story-text { display: grid; gap: 10px; margin-top: 10px; padding: 14px 16px; background: var(--cream); border-left: 3px solid var(--mustard); }

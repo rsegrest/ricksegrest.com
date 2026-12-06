@@ -40,7 +40,7 @@ export function WhatsNew() {
   const [story, setStory] = useState(false);
 
   return (
-    <section className="news" aria-label="What’s new">
+    <section className="news" id="whats-new" aria-label="What’s new">
       <div className="wrap">
         <div className="ab-title"><h2>What’s new</h2></div>
         <div className="fun">
