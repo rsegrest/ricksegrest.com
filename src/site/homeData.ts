@@ -380,7 +380,7 @@ export const HERO_COPY: { head: string; sub: string }[] = [
 ];
 export const HERO_COPY_CHOSEN = 2;
 export const HERO_KICKER = "Software & AI Engineering · UX · Digital Transformation · Writing & Video";
-export const HERO_CREDS: string[] = ["20+ years experience","NASA Engineering Materials (EM04)","MS Modeling & Simulation"];
+export const HERO_CREDS: string[] = ["20+ years experience","NASA Digital Transformation Team","MS Modeling & Simulation"];
 
 /** Blog cover art for the homepage notebook strip, keyed by post slug. */
 export const POST_ART: Record<string, string> = {

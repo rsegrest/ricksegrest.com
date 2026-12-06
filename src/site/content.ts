@@ -35,7 +35,7 @@ export const CONTACT_HREF = "mailto:rsegrest77+ghpg@gmail.com?subject=Let%27s%20
 export const HERO_ACTIONS: { label: string; href: string; primary?: boolean; feature?: keyof typeof FEATURES }[] = [
   { label: "See My Work", href: "#gallery", primary: true },
   { label: "Read the Blog", href: "/blog", feature: "blog" },
-  { label: "Hire Me", href: CONTACT_HREF },
+  { label: "Contact Me", href: CONTACT_HREF },
 ];
 export const heroActions = () => HERO_ACTIONS.filter((a) => !a.feature || FEATURES[a.feature]);
 

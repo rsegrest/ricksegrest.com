@@ -19,7 +19,7 @@ export const APPS: AppCard[] = [
   {
     name: "BrainStormTracker",
     headline: "Master your mental monsoon.",
-    text: "A local-first writing app, conceived from my own writing workflow. It works offline, so your writing stays on your device, with offline speech input, exports in multiple formats, and in-app feedback for ongoing improvement.",
+    text: "A personal productivity app based on my own workflow, available for phones, tablets, web, Mac, Windows, and Linux.",
     img: "/media/about/bst-sort.jpg",
     alt: "BrainStormTracker's Sort view: story notes on lined index cards",
     tape: "In public beta",
@@ -30,7 +30,7 @@ export const APPS: AppCard[] = [
     name: "Smiley Star Card",
     // Placeholder: the headline from smileystarcard.com, until Rick sends the alternate headline he wrote for this site.
     headline: "Show your child a path to success.",
-    text: "It turns a paper behavior card into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase for iOS, Android, and the web, and used every day between home and school.",
+    text: "Help your children form good behavior habits through consistency and feedback they can easily see with an app for parents and teachers that syncs between phones, tablets, and the web.",
     img: "/media/about/ssc-home-card.jpg",
     alt: "Smiley Star Card's Home Card: a child's morning routine rated with stars, faces, and triangles",
     tape: "In daily use",
@@ -38,7 +38,7 @@ export const APPS: AppCard[] = [
     href: "https://smileystarcard.com",
     linkLabel: "Visit smileystarcard.com",
     story: {
-      title: "Our story",
+      title: "The story behind the app",
       href: "https://smileystarcard.com/#story",
       // From smileystarcard.com's "Our story" section (2026-12-06).
       paragraphs: [
@@ -51,10 +51,9 @@ export const APPS: AppCard[] = [
   },
 ];
 
-/** "What I do at work": borrowed from the resumé's summary, kept general (no employer details), like the videos. */
+/** "What I do at work" (Rick's wording, 2026-12-06). */
 export const WORK_BLURB = [
-  "At work, I'm a Subject Matter Expert in Digital Transformation and User Experience. I start by listening: stakeholder interviews and employees' own experiences show the true nature of a problem. Then I design and build the application, system, or tool that solves it, explain it in writing and sometimes video, and help people adopt it.",
-  "These short narrated videos are part of that. Each one takes a problem that shows up in every large organization and walks through the problem, the evidence, the cost, a fix, and the ask.",
+  "I work on a NASA Digital Transformation team, bringing my experience with Software Engineering and User Experience. The videos below illustrate the work we do; each one takes a problem that shows up at NASA and many other large organizations, describing the problem, the evidence behind it, the cost, the fix, and how to address it.",
 ];
 
 export interface Video { id: string; series: string; episode: number; title: string; beat: string; seconds: number; youtube?: string }
@@ -65,24 +64,24 @@ export interface Video { id: string; series: string; episode: number; title: str
 export const VIDEO_SERIES: { name: string; intro: string; videos: Video[] }[] = [
   {
     name: "Digital Transformation",
-    intro: "Eight problems that keep coming back, and what to do about them.",
+    intro: "Taking advantage of modern technology to help organizations work",
     videos: [
-      { id: "pub01", series: "Digital Transformation", episode: 1, title: "Same Problems, Different Roadblocks", beat: "The everyday symptoms everyone recognizes", seconds: 206 },
-      { id: "pub02", series: "Digital Transformation", episode: 2, title: "Islands", beat: "Copy and paste between two screens, and a spreadsheet bridging two systems", seconds: 157 },
-      { id: "pub03", series: "Digital Transformation", episode: 3, title: "Status by Asking", beat: "A division chief drives across the site to get a status update", seconds: 127 },
-      { id: "pub04", series: "Digital Transformation", episode: 4, title: "Knowledge", beat: "The answer exists, but only one person knows where, or nobody does", seconds: 171 },
+      { id: "pub01", series: "Digital Transformation", episode: 1, title: "Same Problems, Different Roadblocks", beat: "Everyday pain points that point to bigger problems", seconds: 206 },
+      { id: "pub02", series: "Digital Transformation", episode: 2, title: "Islands", beat: "What prevents groups working toward the same mission from coordinating", seconds: 157 },
+      { id: "pub03", series: "Digital Transformation", episode: 3, title: "Status by Asking", beat: "Why bad news travels slowly, and how to speed it up", seconds: 127 },
+      { id: "pub04", series: "Digital Transformation", episode: 4, title: "Knowledge", beat: "Searching for the one guy who knows the answer to your question", seconds: 171 },
       { id: "pub05", series: "Digital Transformation", episode: 5, title: "Tools", beat: "Three groups, three tools, all doing the same job differently", seconds: 153 },
-      { id: "pub06", series: "Digital Transformation", episode: 6, title: "Things and Data", beat: "A sample, a tool, and a hard drive, each found by asking someone who remembers", seconds: 129 },
+      { id: "pub06", series: "Digital Transformation", episode: 6, title: "Things and Data", beat: "Why you can’t find the things you need to do your job", seconds: 129 },
       { id: "pub07", series: "Digital Transformation", episode: 7, title: "Government Roadblocks", beat: "Small fixes take a year to deploy", seconds: 178 },
       { id: "pub08", series: "Digital Transformation", episode: 8, title: "How to Diagnose", beat: "Don't start with a tool; start with the process", seconds: 110 },
     ],
   },
   {
-    name: "Using AI @ Work",
-    intro: "How I use AI to keep up with the reading, and to make these videos.",
+    name: "Making AI Work",
+    intro: "A team of experts at your command",
     videos: [
-      { id: "pub09", series: "Using AI @ Work", episode: 1, title: "AI Knowledge Base", beat: "Thousands of documents, and no time to read them", seconds: 146 },
-      { id: "pub10", series: "Using AI @ Work", episode: 2, title: "Making the Videos", beat: "Findings buried in long documents go unread", seconds: 132 },
+      { id: "pub09", series: "Making AI Work", episode: 1, title: "Building an AI Knowledge Base", beat: "What was it that you heard in a meeting six months ago? Ask your agent", seconds: 146 },
+      { id: "pub10", series: "Making AI Work", episode: 2, title: "Making These Videos", beat: "Make your message memorable", seconds: 132 },
     ],
   },
 ];

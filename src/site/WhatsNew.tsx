@@ -43,7 +43,6 @@ export function WhatsNew() {
     <section className="news" aria-label="What's new">
       <div className="wrap">
         <div className="ab-title"><h2>What's new</h2></div>
-        <p className="ab-intro">Two apps I built for my own family and my own work, now with websites of their own.</p>
         <div className="fun">
           {APPS.map((a) => (
             <article className="fun-card" key={a.name}>
@@ -55,7 +54,7 @@ export function WhatsNew() {
                 <p>{a.text}</p>
                 {a.story && (
                   <div className={`story${story ? " open" : ""}`}>
-                    <button className="story-toggle" aria-expanded={story} onClick={() => setStory(!story)}>{story ? "Hide our story" : "Read our story"}</button>
+                    <button className="story-toggle" aria-expanded={story} onClick={() => setStory(!story)}>{story ? "Hide the story" : "The story behind the app"}</button>
                     {story && <div className="story-text">{a.story.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div>}
                   </div>
                 )}
