@@ -74,7 +74,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     icon: BrainCircuit,
-    title: "The thirty-year veteran's head",
+    title: "The thirty-year veteran’s head",
     before:
       "The person who knows how everything works retires, and the knowledge leaves with them. New staff interrupt the remaining veterans all day, every day.",
     after:

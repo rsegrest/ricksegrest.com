@@ -4,7 +4,7 @@ export const react_with_clean_architecture: Project = {
     id: "react-with-clean-architecture",
     title: "React + Clean Architecture",
     description:
-      "A blueprint for keeping large software projects organized as they grow. Demonstrates how to separate business logic from user interface code so your project doesn't become a tangled mess.",
+      "A blueprint for keeping large software projects organized as they grow. Demonstrates how to separate business logic from user interface code so your project doesn’t become a tangled mess.",
     category: "Web Apps",
     tags: ["React", "TypeScript", "Clean Architecture", "Recoil", "Styled-Components"],
     date: "2019-12-08 — 2023-04-06",
@@ -24,7 +24,7 @@ This is especially common in web apps, where the line between "what the app does
 
 ### The Solution
 
-This project is a working example of **Clean Architecture** — a way of organizing code into three distinct layers that don't get tangled:
+This project is a working example of **Clean Architecture** — a way of organizing code into three distinct layers that don’t get tangled:
 
 - **Business Rules** — what the app actually does. The logic. The decisions. This layer knows nothing about buttons or databases.
 - **Data** — how information is stored and retrieved. This layer knows about the business rules but nothing about the user interface.
@@ -40,7 +40,7 @@ When these layers are separate, you can:
 
 ### The Hardest Part
 
-It's not the architecture — it's the discipline. It's *so easy* to take a shortcut and call the database directly from a button click "just this once." But every shortcut adds to the tangle. Maintaining clean boundaries is a skill that transfers to any language, any framework, any project size.
+It’s not the architecture — it’s the discipline. It’s *so easy* to take a shortcut and call the database directly from a button click "just this once." But every shortcut adds to the tangle. Maintaining clean boundaries is a skill that transfers to any language, any framework, any project size.
 
 This repo is a reference implementation — a concrete example of what "clean" looks like in practice, with real code you can study and adapt.`,
   };

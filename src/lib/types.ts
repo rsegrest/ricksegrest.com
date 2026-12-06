@@ -54,7 +54,7 @@ export interface Project {
   };
   /** GitHub repo owner/name, e.g. "rsegrest/local-llm-chat" — used for live stars. */
   githubRepo?: string;
-  /** Sub-projects shown inside this project's detail view (not separate cards). */
+  /** Sub-projects shown inside this project’s detail view (not separate cards). */
   subprojects?: { title: string; repo?: string; live?: string }[];
   stars?: number; // cached star count
   starsUpdatedAt?: number; // epoch ms

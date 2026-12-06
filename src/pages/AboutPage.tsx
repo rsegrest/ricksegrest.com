@@ -16,7 +16,7 @@ const SNAPS = [
   { img: "scuba-reef.jpg", title: "Scuba", text: "Exploring alien worlds in zero gravity" },
   { img: "travel-train.jpg", title: "Travel", text: "Broadening my horizons", href: "/globe" },
   { img: "space-earthrise.jpg", title: "Space", text: "A journey from Space Camper to NASA contractor" },
-  { img: "family.jpg", title: "Family", text: "The most important people I work for", alt: "Cut-paper scene of Rick's family in front of the Eiffel Tower" },
+  { img: "family.jpg", title: "Family", text: "The most important people I work for", alt: "Cut-paper scene of Rick’s family in front of the Eiffel Tower" },
 ];
 
 export function AboutPage() {
@@ -46,9 +46,9 @@ export function AboutPage() {
         <div className="sheet-wrap">
           <article className="sheet grain" ref={sheet}>
             <div className="ab-prose">
-              <p className="ab-big">I'm now working with the Digital Transformation Team of NASA's Materials &amp; Processes directorate as a Subject Matter Expert. I start by listening: stakeholder interviews and employees' own experiences show the true nature of a problem.</p>
+              <p className="ab-big">I’m now working with the Digital Transformation Team of NASA’s Materials &amp; Processes directorate as a Subject Matter Expert. I start by listening: stakeholder interviews and employees’ own experiences show the true nature of a problem.</p>
               <p>Then I design and build the application, system, or tool that solves it, explain it in writing and sometimes video, and help people adopt it. Twenty-plus years of multilayered and full-stack engineering in Python, JavaScript/TypeScript, SQL, C#, and Java came first; now AI coding agents speed up my work, used with the same rigor of testing, verification, and review.</p>
-              <p>Before getting a degree in CS and a Master's in Modeling &amp; Simulation, I originally graduated with a BFA in Graphic Design, so I like things that look good and function well. When I have a problem at work or at home, I think about how I might apply technology, as I did with the two apps below.</p>
+              <p>Before getting a degree in CS and a Master’s in Modeling &amp; Simulation, I originally graduated with a BFA in Graphic Design, so I like things that look good and function well. When I have a problem at work or at home, I think about how I might apply technology, as I did with the two apps below.</p>
               <p className="ab-cta"><Link className="btn primary" to="/resume">{Icon.arrow} Read my resumé</Link><span>The work history, projects, and skills are all there.</span></p>
             </div>
           </article>
@@ -57,10 +57,10 @@ export function AboutPage() {
 
       <section className="wrap ab-sec" aria-label="Projects at home">
         <div className="ab-title"><h2>Projects at home</h2></div>
-        <p className="ab-intro">Things I've built for myself and my family, in my free time.</p>
+        <p className="ab-intro">Things I’ve built for myself and my family, in my free time.</p>
         <div className="fun">
           <article className="fun-card">
-            <div className="fun-art"><img src={pub("/media/about/bst-sort.jpg")} alt="BrainStormTracker's Sort view: story notes on lined index cards" /></div>
+            <div className="fun-art"><img src={pub("/media/about/bst-sort.jpg")} alt="BrainStormTracker’s Sort view: story notes on lined index cards" /></div>
             <div className="fun-body">
               <span className="tape">In public beta</span>
               <h3>BrainStormTracker</h3>
@@ -71,11 +71,11 @@ export function AboutPage() {
             </div>
           </article>
           <article className="fun-card">
-            <div className="fun-art"><img src={pub("/media/about/ssc-home-card.jpg")} alt="Smiley Star Card's Home Card: a child's morning routine rated with stars, faces, and triangles" /></div>
+            <div className="fun-art"><img src={pub("/media/about/ssc-home-card.jpg")} alt="Smiley Star Card’s Home Card: a child’s morning routine rated with stars, faces, and triangles" /></div>
             <div className="fun-body">
               <span className="tape teal">In daily use</span>
               <h3>Smiley Star Card</h3>
-              <p>Created to meet my own son's needs, it shows him and us how he is succeeding and where he is falling short, syncing behavior cards with a shared daily feedback loop between parents and teachers. Built to be cross-platform with Flutter and Firebase, there are versions for iPhone, iPad, Android, and the web, synced across all devices on the same account, to be used every day between home and school.</p>
+              <p>Created to meet my own son’s needs, it shows him and us how he is succeeding and where he is falling short, syncing behavior cards with a shared daily feedback loop between parents and teachers. Built to be cross-platform with Flutter and Firebase, there are versions for iPhone, iPad, Android, and the web, synced across all devices on the same account, to be used every day between home and school.</p>
               <div className="chips"><span className="chip">iOS</span><span className="chip">Android</span><span className="chip">Web</span><span className="chip">Flutter</span><span className="chip">Firebase</span></div>
             </div>
           </article>
@@ -84,7 +84,7 @@ export function AboutPage() {
 
       <section className="wrap ab-sec" aria-label="Off the clock">
         <div className="ab-title"><h2>Off the clock</h2></div>
-        <p className="ab-intro">When I'm not working or experimenting, I like to read, travel, and spend time with my family.</p>
+        <p className="ab-intro">When I’m not working or experimenting, I like to read, travel, and spend time with my family.</p>
         <div className="offclock">
           {SNAPS.map((s) => {
             const body = <><img src={pub(`/media/about/${s.img}`)} alt={s.alt ?? ""} /><b>{s.title}</b><span>{s.text}</span></>;

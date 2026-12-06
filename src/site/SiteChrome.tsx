@@ -30,7 +30,7 @@ function ActionLink({ a }: { a: CloseAction }) {
   return a.href.startsWith("/") ? <Link className={cls} to={a.href}>{a.label}</Link> : <a className={cls} href={a.href}>{a.label}</a>;
 }
 
-/** The rust "Let's build something" card at the bottom of every page. The About page swaps its buttons
+/** The rust "Let’s build something" card at the bottom of every page. The About page swaps its buttons
     (Email Me + Read my resumé) because the defaults point back at itself (Rick, 2026-11-29). */
 export function ClosingCard() {
   const { pathname } = useLocation();

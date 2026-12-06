@@ -8,10 +8,11 @@ import { SEED_BLOG } from "@/lib/blog";
 import { FEATURES } from "@/site/content";
 import { pub } from "@/site/pub";
 import { useTorn } from "@/site/useTorn";
+import { rehypeSmartQuotes } from "@/site/typography";
 
 /* A blog post in the cut-paper style (comp-c2-pages.html, viewPost): page band with the title, then the article on a
    torn paper sheet. While the blog is hidden (FEATURES.blog = false), the back link goes to the travel map for travel
-   posts (that's where readers find them) and to the gallery otherwise. Styles: the "blog post" block in paper.css. */
+   posts (that’s where readers find them) and to the gallery otherwise. Styles: the "blog post" block in paper.css. */
 
 const longDate = (d: string) => { const [y, m, day] = d.split("-").map(Number); return new Date(y, m - 1, day || 1).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
 
@@ -22,7 +23,7 @@ const Icon = {
   clock: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
 };
 
-/** Post images are written as /images/…; resolve them against the site's base so they also work in the LAN preview. */
+/** Post images are written as /images/…; resolve them against the site’s base so they also work in the LAN preview. */
 const withBase = (md: string) => md.replace(/(src|poster)="\/(?!\/)/g, `$1="${pub("/")}`);
 
 export function BlogPostPage() {
@@ -72,7 +73,7 @@ export function BlogPostPage() {
                 <span>{Icon.cal}{longDate(post.date)}</span>
                 {post.readingTime && <span>{Icon.clock}{post.readingTime} min read</span>}
               </div>
-              <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{withBase(post.article)}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSmartQuotes]}>{withBase(post.article)}</ReactMarkdown>
             </div>
             <div className="sheet-foot">
               {post.tags.length > 0 && <div className="chips">{post.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</div>}

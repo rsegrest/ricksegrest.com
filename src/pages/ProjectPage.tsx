@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { rehypeSmartQuotes } from "@/site/typography";
 import { ExternalLink, Github, Video, Calendar, Tag, Folder, ArrowLeft, Layers } from "lucide-react";
 import { useGallery } from "@/lib/useGallery";
 import { formatDate, hueFromString } from "@/lib/utils";
@@ -192,7 +193,7 @@ export function ProjectPage() {
                 prose-code:text-cyan-300 prose-code:bg-white/5 prose-code:px-1 prose-code:py-0.5 prose-code:rounded
                 prose-hr:border-[var(--color-hairline)] prose-hr:my-8
               ">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSmartQuotes]}>
                   {project.article}
                 </ReactMarkdown>
               </article>

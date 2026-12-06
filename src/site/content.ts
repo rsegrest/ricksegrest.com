@@ -5,7 +5,7 @@ export const FEATURES = {
   services: false,
   /** Homepage "From the notebook" strip: off for now (Rick, 2026-12-02) until new posts are planned and written. */
   notebook: false,
-  /** Blog nav link and the hero's "Read the Blog" button: hidden for now (Rick, 2026-12-02), to restore as soon as new
+  /** Blog nav link and the hero’s "Read the Blog" button: hidden for now (Rick, 2026-12-02), to restore as soon as new
       posts are ready. The /blog pages stay reachable because existing links (Substack, the travel globe) point to them. */
   blog: false,
 };
@@ -41,7 +41,7 @@ export const heroActions = () => HERO_ACTIONS.filter((a) => !a.feature || FEATUR
 
 export interface CloseAction { label: string; href: string; primary?: boolean }
 export const CLOSE = {
-  heading: "Let's build something.",
+  heading: "Let’s build something.",
   body: "Want to build a project, or do you just need some help? I specialize in turning NASA-scale complexity into tools people enjoy using.",
   actions: [
     { label: "Email Me", href: CONTACT_HREF, primary: true },

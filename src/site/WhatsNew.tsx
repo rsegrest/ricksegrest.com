@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { APPS, VIDEO_SERIES, WORK_BLURB, type Video } from "@/site/newsData";
 import { pub } from "@/site/pub";
 
-/* Homepage "What's new": the two apps, then "What I do at work" with the video series. Stands in for the blog strip
-   (FEATURES.notebook) until new posts are written. Styles: the "what's new" block in src/site/paper.css. */
+/* Homepage "What’s new": the two apps, then "What I do at work" with the video series. Stands in for the blog strip
+   (FEATURES.notebook) until new posts are written. Styles: the "what’s new" block in src/site/paper.css. */
 
 const LOCAL = import.meta.env.VITE_LOCAL_VIDEOS as string | undefined;
 const playable = (v: Video) => Boolean(v.youtube || LOCAL);
@@ -40,9 +40,9 @@ export function WhatsNew() {
   const [story, setStory] = useState(false);
 
   return (
-    <section className="news" aria-label="What's new">
+    <section className="news" aria-label="What’s new">
       <div className="wrap">
-        <div className="ab-title"><h2>What's new</h2></div>
+        <div className="ab-title"><h2>What’s new</h2></div>
         <div className="fun">
           {APPS.map((a) => (
             <article className="fun-card" key={a.name}>

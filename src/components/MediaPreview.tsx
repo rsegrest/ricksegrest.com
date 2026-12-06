@@ -262,11 +262,11 @@ function Chat({ accent }: { accent: string }) {
     <div className="relative flex h-full w-full flex-col justify-end gap-3 bg-[#0a0a14] p-5">
       {/* user message */}
       <div className="ml-auto w-3/5 rounded-2xl rounded-br-md px-4 py-2.5 text-xs text-white/90" style={{ background: `${accent}33`, border: `1px solid ${accent}44` }}>
-        What's the best way to handle SSE streaming in React?
+        What’s the best way to handle SSE streaming in React?
       </div>
       {/* assistant typing */}
       <div className="w-4/5 rounded-2xl rounded-bl-md px-4 py-2.5 text-xs" style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.08)" }}>
-        <span className="text-white/80">Great question! For SSE streaming, you'll want to use </span>
+        <span className="text-white/80">Great question! For SSE streaming, you’ll want to use </span>
         <span className="text-white/80" style={{ animation: "blink 1s step-end infinite" }}>▌</span>
       </div>
       {/* cursor blink */}

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 
 /**
  * Torn-paper edges: clips an element to a polygon whose top and/or bottom edge is ragged.
- * Seeded from `seed`, so the same element tears the same way on every load (ported from the comps' paper.js).
+ * Seeded from `seed`, so the same element tears the same way on every load (ported from the comps’ paper.js).
  * Recomputes when the element resizes, because the tear depth is expressed in pixels.
  */
 export function useTorn<T extends HTMLElement>(seed: string, sides: ("top" | "bottom")[] = ["top"], amp = 10) {

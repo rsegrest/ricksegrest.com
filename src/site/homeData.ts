@@ -102,7 +102,7 @@ export const HOME_PROJECTS: HomeProject[] = [
   "title": "Game Clawtroller",
   "cat": "Web Apps",
   "date": "2026-04-01",
-  "desc": "A framework for two-player browser games. Share a link with a friend and you're playing. No downloads, no accounts, no servers.",
+  "desc": "A framework for two-player browser games. Share a link with a friend and you’re playing. No downloads, no accounts, no servers.",
   "tags": [
    "TypeScript",
    "Next.js",
@@ -120,7 +120,7 @@ export const HOME_PROJECTS: HomeProject[] = [
   "title": "Hyperfocus Planner",
   "cat": "Web Apps",
   "date": "2026-04-06",
-  "desc": "A to-do app that plans your day. Give it your big goals; it breaks them into today's tasks and puts them on your calendar.",
+  "desc": "A to-do app that plans your day. Give it your big goals; it breaks them into today’s tasks and puts them on your calendar.",
   "tags": [
    "React",
    "TypeScript",
@@ -136,7 +136,7 @@ export const HOME_PROJECTS: HomeProject[] = [
   "title": "Inflation Calculator",
   "cat": "Web Apps",
   "date": "2026-02-03",
-  "desc": "Enter any amount from any year since 1913 and see what it's worth today, with a chart of how its value fell over time.",
+  "desc": "Enter any amount from any year since 1913 and see what it’s worth today, with a chart of how its value fell over time.",
   "tags": [
    "Python",
    "Flask",
@@ -155,7 +155,7 @@ export const HOME_PROJECTS: HomeProject[] = [
   "title": "ES Vector Math",
   "cat": "Libraries",
   "date": "2024-12-22",
-  "desc": "The number-crunching that makes things move on screen, packaged so other developers don't have to reinvent it.",
+  "desc": "The number-crunching that makes things move on screen, packaged so other developers don’t have to reinvent it.",
   "tags": [
    "TypeScript",
    "Math",
@@ -172,7 +172,7 @@ export const HOME_PROJECTS: HomeProject[] = [
   "title": "Motion & Tween",
   "cat": "Libraries",
   "date": "2024-12-22",
-  "desc": "The easing, bouncing and smooth acceleration that powered classic Flash animation, modernized for today's web.",
+  "desc": "The easing, bouncing and smooth acceleration that powered classic Flash animation, modernized for today’s web.",
   "tags": [
    "TypeScript",
    "Animation",

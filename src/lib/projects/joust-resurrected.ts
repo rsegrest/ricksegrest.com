@@ -19,21 +19,21 @@ export const joust_resurrected: Project = {
     ],
     article: `## The Project
 
-A pixel-perfect recreation of the 1982 arcade game ***Joust*** — the one where you're a knight riding an ostrich, flapping through the air, trying to lance enemy knights over a lava pit while avoiding pterodactyls.
+A pixel-perfect recreation of the 1982 arcade game ***Joust*** — the one where you’re a knight riding an ostrich, flapping through the air, trying to lance enemy knights over a lava pit while avoiding pterodactyls.
 
 ### What Makes This Special
 
-The original Joust was written in 1982 for arcade hardware that no longer exists. The source code is in 6809 assembly language — about as close to raw machine instructions as you can get. It's incredibly fast but nearly unreadable to modern programmers.
+The original Joust was written in 1982 for arcade hardware that no longer exists. The source code is in 6809 assembly language — about as close to raw machine instructions as you can get. It’s incredibly fast but nearly unreadable to modern programmers.
 
-I rewrote the entire game in a modern language (Go), but here's the twist: **every single function in my code has a comment pointing back to the exact line in the original 1982 source.** You can read my code and the original side by side and see exactly how the arcade machine worked.
+I rewrote the entire game in a modern language (Go), but here’s the twist: **every single function in my code has a comment pointing back to the exact line in the original 1982 source.** You can read my code and the original side by side and see exactly how the arcade machine worked.
 
-### What's In It
+### What’s In It
 
 Everything from the original: the knights and their ostriches, the lava troll (the hardest enemy), the pterodactyl that shows up when you take too long, the eggs you collect, the platforms you land on, the transporter pads. All the sprites are decoded from the original arcade ROM. The sound effects are synthesized to match the original hardware. The enemy AI — how Bounders chase you, how Hunters stalk you, how Shadow Lords dodge — is ported directly from the 1982 assembly tables.
 
 ### The Hardest Part
 
-The lava troll. Its behavior in the original game depends on subtle timing that doesn't translate cleanly to modern computers. Getting it to act identically — including weird edge cases like hesitating at platform edges — took weeks of recording arcade footage and comparing it frame by frame against the assembly code.
+The lava troll. Its behavior in the original game depends on subtle timing that doesn’t translate cleanly to modern computers. Getting it to act identically — including weird edge cases like hesitating at platform edges — took weeks of recording arcade footage and comparing it frame by frame against the assembly code.
 
 ### Why I Built This
 

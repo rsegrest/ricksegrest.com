@@ -51,7 +51,7 @@ export const SEED_PROJECTS: Project[] = [
 export const ABOUT = {
   name: "Rick Segrest",
   role: "Senior Software Engineer — NASA Engineering Materials (EM04)",
-  bio: "Senior Software Engineer with 20+ years of experience at the intersection of UI/UX Design and Complex Systems Visualization. I'm a Full Stack Application Developer for NASA's Engineering Materials (EM04), building model-based systems-engineering tools that help scientists and engineers visualize the future of space exploration. I'm passionate about making complex technical tools accessible — bridging heavy technical data and human-readable interfaces. Background in Computer Science (BS), Modeling & Simulation (MS), and Visual Communication (BFA). NASA Team Innovation Award (2025).",
+  bio: "Senior Software Engineer with 20+ years of experience at the intersection of UI/UX Design and Complex Systems Visualization. I’m a Full Stack Application Developer for NASA’s Engineering Materials (EM04), building model-based systems-engineering tools that help scientists and engineers visualize the future of space exploration. I’m passionate about making complex technical tools accessible — bridging heavy technical data and human-readable interfaces. Background in Computer Science (BS), Modeling & Simulation (MS), and Visual Communication (BFA). NASA Team Innovation Award (2025).",
   expertise: [
     "Frontend: React, TypeScript, Semantic-UI, IBM Carbon, D3",
     "Backend: Python (Flask), Node.js, PostgreSQL, MongoDB",

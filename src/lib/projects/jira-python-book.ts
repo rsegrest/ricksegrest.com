@@ -22,9 +22,9 @@ At NASA, I built three automation tools that connected to Jira and Confluence �
 
 The tools were so successful that NASA awarded me a **TIPI Grant** (Technology Infusion Partnership Initiative) to write a 100-page book teaching other teams how to do the same thing.
 
-### What's In the Book
+### What’s In the Book
 
-It starts from absolute zero — "here's how to install Python" — and builds up to real automation: querying project data, creating tickets automatically, generating reports, and managing workflows. Every concept has a runnable code example in the companion GitHub repository.
+It starts from absolute zero — "here’s how to install Python" — and builds up to real automation: querying project data, creating tickets automatically, generating reports, and managing workflows. Every concept has a runnable code example in the companion GitHub repository.
 
 The book was written for **non-programmers** — engineers, managers, and administrators who use Jira every day but have never written code. The goal was to show them that a 20-line script could replace hours of manual work, and that they could write that script themselves.
 
@@ -34,5 +34,5 @@ Most enterprise software training focuses on clicking through the UI. But the re
 
 ### The Meta Lesson
 
-Writing a book for beginners forces you to understand your subject at a much deeper level. You can't hide behind jargon or skip steps. Every concept has to be explained from first principles. That discipline — breaking complex ideas into teachable pieces — has made me a better engineer and a better teacher.`,
+Writing a book for beginners forces you to understand your subject at a much deeper level. You can’t hide behind jargon or skip steps. Every concept has to be explained from first principles. That discipline — breaking complex ideas into teachable pieces — has made me a better engineer and a better teacher.`,
   };

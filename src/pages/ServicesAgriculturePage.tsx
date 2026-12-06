@@ -82,7 +82,7 @@ const SAFETY = [
 
 const NOTS = [
   "Not an ERP, and not a replacement for your field or livestock software",
-  "Not a per-user cloud subscription that keeps your records on someone else's server",
+  "Not a per-user cloud subscription that keeps your records on someone else’s server",
   "Not a farm-wide system that requires everyone to change how they work",
   "Not government, ITAR-controlled or export-controlled work",
 ];
@@ -90,7 +90,7 @@ const NOTS = [
 const STARTS = [
   {
     price: "No charge",
-    name: "Send me one season's records",
+    name: "Send me one season’s records",
     body: "Pick the messiest thing you keep — sprays, maintenance, herd — and send it over. I send back the audit view. If the output is not useful to you, that is the end of it and we have both lost nothing.",
   },
   {

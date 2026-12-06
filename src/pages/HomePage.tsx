@@ -15,7 +15,7 @@ function HeroAction({ a }: { a: (typeof HERO_ACTIONS)[number] }) {
   return a.href.startsWith("/") ? <Link className={cls} to={a.href}>{a.label}</Link> : <a className={cls} href={a.href}>{a.label}</a>;
 }
 
-/** "From the notebook": the newest published posts. With one or two posts it's a single large card; with three or
+/** "From the notebook": the newest published posts. With one or two posts it’s a single large card; with three or
     more, a lead post plus side posts (the comp layout). */
 function NotebookStrip() {
   const posts = SEED_BLOG.filter((p) => p.published).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
