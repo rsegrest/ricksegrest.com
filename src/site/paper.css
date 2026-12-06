@@ -268,7 +268,6 @@ body.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; backgr
 .about-page .ab-big { font-size: 20px; line-height: 1.55; }
 .about-page .ab-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 1.6em !important; }
 .about-page .ab-cta span { font-size: 15px; color: var(--ink-soft); }
-.about-page .ab-resume { display: flex; justify-content: center; margin-top: 44px; }
 .about-page .ab-sec { margin-top: 64px; }
 :is(.about-page, .news) .ab-title { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
 :is(.about-page, .news) .ab-title h2 { font: 800 30px/1 var(--f-display); letter-spacing: -.02em; }
