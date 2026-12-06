@@ -20,11 +20,12 @@ export const NAV: NavItem[] = [
 ];
 export const navItems = () => NAV.filter((n) => !n.feature || FEATURES[n.feature]);
 
-export type ExtKey = "globe" | "github" | "linkedin" | "x";
+export type ExtKey = "globe" | "github" | "linkedin" | "youtube" | "x";
 export const EXT: { key: ExtKey; label: string; href: string; internal?: boolean }[] = [
   { key: "globe", label: "Travel Map", href: "/globe", internal: true },
   { key: "github", label: "GitHub", href: "https://github.com/rsegrest" },
   { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ricksegrest/" },
+  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@ricksegrest" },
   { key: "x", label: "X (Twitter)", href: "https://x.com/ricksegrest" },
 ];
 
