@@ -1,7 +1,7 @@
 {
  "source": "SegrestRickResume_v20261204_web.md",
- "sha256": "aafaee20c9d4",
- "built": "2026-12-06 14:11",
+ "sha256": "f0454e2f96da",
+ "built": "2026-12-06 15:36",
  "title": "Senior Software Engineer — Multilayered & Full-Stack Development, UX, & Digital Transformation",
  "summary": "<p>I design and build applications for NASA, DoD, and aerospace programs, typically ones I conceive myself after finding a problem no existing tool solves. Twenty-plus years of multilayered and full-stack engineering in Python, JavaScript/TypeScript, SQL, C#, and Java came first; now AI coding agents speed up my work, used with the same rigor of testing, verification, and review.</p>\n<p>As a Subject Matter Expert in Digital Transformation and User Experience, I start by listening: stakeholder interviews and employees’ own experiences show the true nature of a problem.</p>\n<p>Then I design and build the application, system, or tool to solve the problem, explaining it in writing and sometimes video, then encourage adoption of the solution.</p>",
  "roles": [
@@ -107,7 +107,7 @@
     {
      "head": "Smiley Star Card: a behavior-support app for families and schools",
      "id": "smiley-star-card-behavior-support",
-     "html": "<p>Conceived to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase for iOS, Android, and the web, synced across devices, and used every day between home and school.</p>",
+     "html": "<p>Conceived to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase for iOS, Android, and the web, synced across devices, and used every day between home and school. → <a href=\"https://smileystarcard.com\">smileystarcard.com</a></p>",
      "awards": []
     },
     {
