@@ -59,29 +59,32 @@ export const WORK_BLURB = [
 export interface Video { id: string; series: string; episode: number; title: string; beat: string; seconds: number; youtube?: string }
 
 /* Posters: public/media/videos/<id>.jpg (frames from the latest cut, with the updated end card).
-   Playback: set `youtube` to the video’s id once uploaded, or build with VITE_LOCAL_VIDEOS=<url prefix> to play local
-   MP4 files named <id>.mp4 (with <id>.vtt captions) from that prefix, as the LAN preview does. */
-export const VIDEO_SERIES: { name: string; intro: string; videos: Video[] }[] = [
+   Playback: YouTube (`youtube` id) on the live site. A build with VITE_LOCAL_VIDEOS=<url prefix> plays local MP4 files
+   named <id>.mp4 (with <id>.vtt captions) from that prefix instead; the LAN preview does this because its server's
+   cross-origin headers block outside iframes. */
+export const VIDEO_SERIES: { name: string; intro: string; playlist: string; videos: Video[] }[] = [
   {
     name: "Digital Transformation",
     intro: "Taking advantage of modern technology to help organizations work",
+    playlist: "https://www.youtube.com/playlist?list=PLNz9clW68HBU",
     videos: [
-      { id: "pub01", series: "Digital Transformation", episode: 1, title: "Same Problems, Different Roadblocks", beat: "Everyday pain points that point to bigger problems", seconds: 206 },
-      { id: "pub02", series: "Digital Transformation", episode: 2, title: "Islands", beat: "What prevents groups working toward the same mission from coordinating", seconds: 157 },
-      { id: "pub03", series: "Digital Transformation", episode: 3, title: "Status by Asking", beat: "Why bad news travels slowly, and how to speed it up", seconds: 127 },
-      { id: "pub04", series: "Digital Transformation", episode: 4, title: "Knowledge", beat: "Searching for the one guy who knows the answer to your question", seconds: 171 },
-      { id: "pub05", series: "Digital Transformation", episode: 5, title: "Tools", beat: "Three groups, three tools, all doing the same job differently", seconds: 153 },
-      { id: "pub06", series: "Digital Transformation", episode: 6, title: "Things and Data", beat: "Why you can’t find the things you need to do your job", seconds: 129 },
-      { id: "pub07", series: "Digital Transformation", episode: 7, title: "Government Roadblocks", beat: "Small fixes take a year to deploy", seconds: 178 },
-      { id: "pub08", series: "Digital Transformation", episode: 8, title: "How to Diagnose", beat: "Don’t start with a tool; start with the process", seconds: 110 },
+      { id: "pub01", series: "Digital Transformation", episode: 1, title: "Same Problems, Different Roadblocks", beat: "Everyday pain points that point to bigger problems", seconds: 206, youtube: "GouQs2mxGgM" },
+      { id: "pub02", series: "Digital Transformation", episode: 2, title: "Islands", beat: "What prevents groups working toward the same mission from coordinating", seconds: 157, youtube: "A2wck5f2EtU" },
+      { id: "pub03", series: "Digital Transformation", episode: 3, title: "Status by Asking", beat: "Why bad news travels slowly, and how to speed it up", seconds: 127, youtube: "m6qBPlDb2iw" },
+      { id: "pub04", series: "Digital Transformation", episode: 4, title: "Knowledge", beat: "Searching for the one guy who knows the answer to your question", seconds: 171, youtube: "1RRDvmrg-rY" },
+      { id: "pub05", series: "Digital Transformation", episode: 5, title: "Tools", beat: "Three groups, three tools, all doing the same job differently", seconds: 153, youtube: "-2bzi6zBg2g" },
+      { id: "pub06", series: "Digital Transformation", episode: 6, title: "Things and Data", beat: "Why you can’t find the things you need to do your job", seconds: 129, youtube: "6XxzJ1svmd4" },
+      { id: "pub07", series: "Digital Transformation", episode: 7, title: "Government Roadblocks", beat: "Small fixes take a year to deploy", seconds: 178, youtube: "0Iaecr1TxF0" },
+      { id: "pub08", series: "Digital Transformation", episode: 8, title: "How to Diagnose", beat: "Don’t start with a tool; start with the process", seconds: 110, youtube: "U0MBy1u9zLY" },
     ],
   },
   {
     name: "Making AI Work",
     intro: "A team of experts at your command",
+    playlist: "https://www.youtube.com/playlist?list=PLCCUnidUlzRg",
     videos: [
-      { id: "pub09", series: "Making AI Work", episode: 1, title: "Building an AI Knowledge Base", beat: "What was it that you heard in a meeting six months ago? Ask your agent", seconds: 146 },
-      { id: "pub10", series: "Making AI Work", episode: 2, title: "Making These Videos", beat: "Make your message memorable", seconds: 132 },
+      { id: "pub09", series: "Making AI Work", episode: 1, title: "Building an AI Knowledge Base", beat: "What was it that you heard in a meeting six months ago? Ask your agent", seconds: 146, youtube: "x3zkUL3MsgU" },
+      { id: "pub10", series: "Making AI Work", episode: 2, title: "Making These Videos", beat: "Make your message memorable", seconds: 132, youtube: "mISvf-udQfM" },
     ],
   },
 ];

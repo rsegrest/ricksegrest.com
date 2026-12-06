@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { APPS, VIDEO_SERIES, WORK_BLURB, type Video } from "@/site/newsData";
 import { pub } from "@/site/pub";
+import { ICONS } from "@/site/icons";
 
 /* Homepage "What’s new": the two apps, then "What I do at work" with the video series. Stands in for the blog strip
    (FEATURES.notebook) until new posts are written. Styles: the "what’s new" block in src/site/paper.css. */
@@ -18,8 +19,8 @@ function Player({ video, onClose }: { video: Video; onClose: () => void }) {
   return (
     <dialog ref={ref} className="vplayer" onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()} aria-label={video.title}>
       <div className="vp-frame">
-        {video.youtube ? (
-          <iframe src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&cc_load_policy=1`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        {video.youtube && !LOCAL ? (
+          <iframe src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&cc_load_policy=1`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" />
         ) : (
           <video controls autoPlay playsInline poster={pub(`/media/videos/${video.id}.jpg`)}>
             <source src={`${LOCAL}${video.id}.mp4`} type="video/mp4" />
@@ -69,7 +70,7 @@ export function WhatsNew() {
           <div className="work-blurb">{WORK_BLURB.map((p, i) => <p key={i}>{p}</p>)}</div>
           {VIDEO_SERIES.map((s) => (
             <div className="vseries" key={s.name}>
-              <h3>{s.name} <span>{s.intro}</span></h3>
+              <h3>{s.name} <span>{s.intro}</span><a className="vyt" href={s.playlist} target="_blank" rel="noreferrer">{ICONS.youtube} Watch on YouTube</a></h3>
               <div className="vgrid">
                 {s.videos.map((v) => {
                   const inner = (

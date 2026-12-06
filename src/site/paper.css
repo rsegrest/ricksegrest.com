@@ -317,6 +317,9 @@ body.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; backgr
 .news .vseries { margin-top: 34px; }
 .news .vseries h3 { font: 800 22px/1.2 var(--f-display); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 16px; }
 .news .vseries h3 span { font: 500 15px/1.4 var(--f-body); color: var(--on-stage-soft); }
+.news .vseries h3 .vyt { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 700 14px/1.4 var(--f-body); color: var(--on-stage-soft); text-decoration: none; }
+.news .vseries h3 .vyt:hover { color: inherit; text-decoration: underline; }
+.news .vseries h3 .vyt svg { width: 18px; height: 18px; }
 .news .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .news .vcard { display: grid; grid-template-rows: auto 1fr; text-align: left; background: var(--cream-hi); color: var(--ink); border: 0; padding: 0; border-radius: 3px; overflow: hidden; box-shadow: var(--lift); transition: transform .2s; }
 .news button.vcard:hover { transform: rotate(-.6deg) translateY(-3px); }
@@ -330,7 +333,7 @@ body.paper::before { content: ""; position: fixed; inset: 0; z-index: -1; backgr
 .news .vtext small { font: 700 13px/1 var(--f-body); color: var(--rust); }
 .news .vtext b { font: 700 18px/1.2 var(--f-display); }
 .news .vtext span { font-size: 14px; color: var(--ink-soft); }
-.vplayer { width: min(1100px, 94vw); padding: 0; border: 0; background: var(--stage); color: var(--on-stage); box-shadow: var(--lift-lg); }
+.vplayer { width: min(1100px, 94vw); margin: auto; padding: 0; border: 0; background: var(--stage); color: var(--on-stage); box-shadow: var(--lift-lg); }
 .vplayer::backdrop { background: rgba(20,19,18,.82); }
 .vp-frame { aspect-ratio: 16 / 9; background: #000; }
 .vp-frame :is(video, iframe) { width: 100%; height: 100%; border: 0; display: block; }
