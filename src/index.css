@@ -21,7 +21,7 @@
   /* text */
   --color-fg: #f4f4fb;
   --color-fg-soft: #c2c2d6;
-  --color-fg-muted: #7b7b95;
+  --color-fg-muted: #a6a6bd; /* was #7b7b95, below 4.5:1 on the dark surfaces */
 
   /* accents */
   --color-cyan: #22d3ee;
