@@ -13,10 +13,10 @@ export const nasa_proposal_estimator: Project = {
     featured: true,
     techStack: [
       { label: "Desktop App", items: "Runs as a native application on Windows — not a website, not a spreadsheet" },
-      { label: "User Interface", items: "Modern, responsive design that feels familiar to anyone who's used a web app" },
+      { label: "User Interface", items: "Modern, responsive design that feels familiar to anyone who’s used a web app" },
       { label: "Data Storage", items: "Centralized database — one source of truth instead of dozens of email attachments" },
       { label: "The Problem It Solves", items: "Engineers were accidentally double-counting costs because different versions of the same spreadsheet were circulating. This makes that impossible." },
-      { label: "Constraints", items: "Built to work within NASA's restricted network — no cloud services, no external dependencies" },
+      { label: "Constraints", items: "Built to work within NASA’s restricted network — no cloud services, no external dependencies" },
       { label: "Impact", items: "Projected six-figure savings by eliminating costly errors in proposal budgets" },
     ],
     article: `## What It Does
@@ -27,13 +27,13 @@ This tool replaces all of that with a single desktop application. Every cost, ev
 
 ### The Problem It Solved
 
-Before this tool existed, engineers were accidentally submitting proposals with **duplicate costs** — the same work quoted twice because it appeared in two different spreadsheets. To the customer, it looked like the project would cost far more than it actually should. That's embarrassing, and it can cost NASA contracts.
+Before this tool existed, engineers were accidentally submitting proposals with **duplicate costs** — the same work quoted twice because it appeared in two different spreadsheets. To the customer, it looked like the project would cost far more than it actually should. That’s embarrassing, and it can cost NASA contracts.
 
 The root cause was simple: spreadsheet versioning hell. When five people edit five copies of the same budget, mistakes are inevitable. This tool makes those mistakes impossible by keeping everything in a centralized database — one source of truth that everyone works from.
 
-### Why It's Cool
+### Why It’s Cool
 
-This isn't just a form with some fields. It's a full desktop application — it launches from the Start menu like Word or Excel, but it's built with the same technology that powers modern websites. It had to work within NASA's restricted network (no cloud services, no external websites), which meant getting creative about how data is stored and shared.
+This isn’t just a form with some fields. It’s a full desktop application — it launches from the Start menu like Word or Excel, but it’s built with the same technology that powers modern websites. It had to work within NASA’s restricted network (no cloud services, no external websites), which meant getting creative about how data is stored and shared.
 
 The engineers can now focus on engineering instead of spreadsheet forensics. And the proposals that go out the door have accurate numbers that add up.
 

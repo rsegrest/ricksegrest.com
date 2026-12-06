@@ -14,9 +14,9 @@ export const building_mission_control: BlogPost = {
     readingTime: 8,
     article: `## Why Mission Control?
 
-Hermes Agent runs dozens of cron jobs, hundreds of sessions, and thousands of tool calls every day. The CLI is great for working *in* a session, but there was no way to see the big picture — what's running, what failed, how many tokens were spent, which skills are installed.
+Hermes Agent runs dozens of cron jobs, hundreds of sessions, and thousands of tool calls every day. The CLI is great for working *in* a session, but there was no way to see the big picture — what’s running, what failed, how many tokens were spent, which skills are installed.
 
-Mission Control fills that gap. It's a Next.js dashboard that reads directly from Hermes's SQLite state database and filesystem, giving me a real-time view of everything the agent is doing.
+Mission Control fills that gap. It’s a Next.js dashboard that reads directly from Hermes’s SQLite state database and filesystem, giving me a real-time view of everything the agent is doing.
 
 ## What It Shows
 
@@ -27,10 +27,10 @@ The landing page shows four KPI cards — active sessions, cron jobs running, sk
 Every Hermes session is logged with its messages, token usage (input/output/reasoning), tool calls, and cost. You can search across all sessions with FTS5 full-text search, filter by source (CLI, Telegram, cron, etc.), and export any session as markdown.
 
 ### Tools
-A live feed of every tool call the agent makes, with success/error filtering, search, and a replay mode that steps through a session's tool calls chronologically.
+A live feed of every tool call the agent makes, with success/error filtering, search, and a replay mode that steps through a session’s tool calls chronologically.
 
 ### Skills
-The full skill catalog with category filtering, search, version tracking, and a detail panel that renders the skill's markdown documentation.
+The full skill catalog with category filtering, search, version tracking, and a detail panel that renders the skill’s markdown documentation.
 
 ### Cron
 A visual timeline of scheduled jobs with enable/disable, delete, run history, and output inspection.

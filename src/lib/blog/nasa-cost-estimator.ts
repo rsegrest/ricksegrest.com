@@ -27,7 +27,7 @@ A desktop application built with Electron + React + TypeScript that connects to 
 - **Centralized database** — one source of truth instead of dozens of email attachments
 - **Scope-of-work generation** — auto-generates SOW documents from the cost data
 - **Duplicate detection** — the app prevents double-counting by design
-- **NASA-compliant** — works within NASA's restricted network (no cloud services, no external dependencies)
+- **NASA-compliant** — works within NASA’s restricted network (no cloud services, no external dependencies)
 
 ## The Impact
 
@@ -43,7 +43,7 @@ Projected six-figure cost savings by eliminating costly errors in proposal budge
 
 ## What I Learned
 
-Building for NASA's restricted network is a different world. No npm registries, no cloud services, no external API calls. Everything has to be self-contained. The Electron app bundles everything it needs, and the Dataverse connection goes through an on-premise PowerShell bridge.
+Building for NASA’s restricted network is a different world. No npm registries, no cloud services, no external API calls. Everything has to be self-contained. The Electron app bundles everything it needs, and the Dataverse connection goes through an on-premise PowerShell bridge.
 
-The six-figure projected savings isn't just about catching errors — it's about speed. What used to take a week of spreadsheet wrangling now takes an afternoon.`,
+The six-figure projected savings isn’t just about catching errors — it’s about speed. What used to take a week of spreadsheet wrangling now takes an afternoon.`,
   };

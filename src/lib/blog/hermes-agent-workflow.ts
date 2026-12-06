@@ -13,7 +13,7 @@ export const hermes_agent_workflow: BlogPost = {
     readingTime: 6,
     article: `## The Setup
 
-Hermes Agent runs as a gateway service on my NUC, connected to Telegram, Discord, and Slack. It's backed by Ollama Cloud (DeepSeek V4 Flash for speed, Pro for complex tasks) with OpenRouter as a fallback.
+Hermes Agent runs as a gateway service on my NUC, connected to Telegram, Discord, and Slack. It’s backed by Ollama Cloud (DeepSeek V4 Flash for speed, Pro for complex tasks) with OpenRouter as a fallback.
 
 ## Daily Cron Jobs
 
@@ -25,7 +25,7 @@ I have cron jobs that monitor specific blogs and RSS feeds — Greg Isenberg, Th
 
 ## Skills
 
-Skills are Hermes's superpower. When I solve a complex problem, I save the approach as a skill. Next time I need to do something similar, the skill loads with exact commands, pitfalls, and verification steps.
+Skills are Hermes’s superpower. When I solve a complex problem, I save the approach as a skill. Next time I need to do something similar, the skill loads with exact commands, pitfalls, and verification steps.
 
 Some of my most-used skills:
 - **gmail-html-email** — sending styled HTML emails with monospace fonts and dark theme
@@ -39,5 +39,5 @@ For complex multi-file tasks, I use \`delegate_task\` to spawn subagents. Each o
 
 ## Why It Works
 
-The key insight is that Hermes isn't just a chat bot — it's a platform. The same agent that answers questions in Telegram also runs cron jobs, manages skills, and spawns subagents. Everything is connected through the same state database, which is what makes Mission Control possible.`,
+The key insight is that Hermes isn’t just a chat bot — it’s a platform. The same agent that answers questions in Telegram also runs cron jobs, manages skills, and spawns subagents. Everything is connected through the same state database, which is what makes Mission Control possible.`,
   };

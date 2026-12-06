@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Travel Map · Rick Segrest</title>
+<meta name="description" content="Where Rick Segrest has been: countries and US states lived in, visited, and passed through, on a cut-paper globe.">
+<script>/* Relative links below need the trailing slash: /globe → /globe/ */ if (!location.pathname.endsWith("/")) location.replace(location.pathname + "/" + location.search + location.hash);</script>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paper.css">
+<style>
+/* Paper travel globe: the /globe page reskinned in the cut-paper style. Same data and behavior as the
+   vector globe (world globe + US map, click a place, tour); the vector version stays one click away. */
+:root { --stage: #2a2928; --stage-2: #343231; --on-stage: #efe5d0; --on-stage-soft: #b9ad9b; --nav-h: 70px; color-scheme: dark; }
+html, body { height: 100%; }
+body { background: var(--stage); color: var(--on-stage); overflow: hidden; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../media/bg/charcoal.jpg") center / cover; opacity: .85; }
+.wrap { max-width: 1360px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); width: 100%; }
+
+.nav { flex: none; z-index: 40; background: rgba(36,35,34,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.nav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { text-decoration: none; font: 800 21px/1 var(--f-display); letter-spacing: -.01em; color: var(--on-stage); display: flex; align-items: center; gap: 10px; }
+.brand i { width: 14px; height: 14px; background: var(--rust); border-radius: 50%; box-shadow: 0 0 0 4px rgba(164,85,60,.25); }
+.links { display: flex; gap: 6px; }
+.links a { position: relative; text-decoration: none; padding: 10px 13px; font: 600 15px/1 var(--f-body); color: var(--on-stage-soft); }
+.links a:hover { color: var(--on-stage); }
+.ext { display: flex; gap: 6px; }
+.ext a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--on-stage-soft); border: 2px solid rgba(239,229,208,.22); }
+.ext a[aria-current] { color: var(--ink); background: var(--mustard); border-color: var(--mustard); }
+.ext svg { width: 16px; height: 16px; }
+
+.stage { position: relative; flex: 1 1 auto; min-height: 0; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#map.dragging { cursor: grabbing; }
+
+/* title label, pinned top left like a cut card */
+.label-wrap { position: absolute; left: max(20px, env(safe-area-inset-left, 0px)); top: 22px; z-index: 3; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); pointer-events: none; }
+.label { background: var(--cream-hi); color: var(--ink); padding: 18px 24px 16px; transform: rotate(-1.2deg); }
+.label h1 { font: 900 clamp(30px, 3.6vw, 48px)/.9 var(--f-display); letter-spacing: -.04em; }
+.label h1 em { font-style: italic; font-weight: 600; color: var(--rust); }
+.label p { margin-top: 8px; font: 700 14px/1.3 var(--f-body); color: var(--ink-soft); }
+
+/* control strip along the bottom */
+.controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 12px max(16px, env(safe-area-inset-left, 0px)) calc(14px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; background: linear-gradient(transparent, rgba(30,29,28,.85) 40%); }
+.seg { display: flex; gap: 2px; padding: 3px; background: var(--stage-2); border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(239,229,208,.12); }
+.seg button, .ctl { border: 0; background: transparent; color: var(--on-stage-soft); font: 700 13.5px/1 var(--f-body); padding: 9px 12px; border-radius: 2px; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--ink); }
+.ctl { background: var(--stage-2); box-shadow: inset 0 0 0 1px rgba(239,229,208,.12); color: var(--on-stage); display: inline-flex; align-items: center; gap: 7px; }
+.ctl:hover { background: #3e3c3a; }
+.ctl[aria-pressed="true"] { background: var(--mustard); color: var(--ink); box-shadow: none; }
+.ctl.vector { background: transparent; box-shadow: inset 0 0 0 2px rgba(121,168,165,.6); color: var(--teal-light); text-decoration: none; }
+.ctl.vector:hover { background: rgba(121,168,165,.12); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 700 13px/1 var(--f-body); color: var(--on-stage-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 16px; height: 12px; border-radius: 1px; box-shadow: 0 2px 3px rgba(0,0,0,.4); transform: rotate(-4deg); }
+
+/* place card */
+.card-wrap { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); top: 22px; z-index: 5; width: min(330px, calc(100vw - 40px)); filter: drop-shadow(0 14px 20px rgba(0,0,0,.5)); }
+.card { background: var(--cream-hi); color: var(--ink); padding: 22px 22px 20px; transform: rotate(.8deg); display: grid; gap: 10px; }
+.card h2 { font: 900 32px/.95 var(--f-display); letter-spacing: -.03em; padding-right: 26px; }
+.card .x { position: absolute; right: 12px; top: 12px; border: 0; background: none; font: 700 22px/1 var(--f-body); color: var(--ink-soft); width: 32px; height: 32px; }
+.tape { justify-self: start; font: 700 13px/1 var(--f-body); padding: 7px 11px 6px; transform: rotate(-1.5deg); box-shadow: var(--lift-sm); }
+.card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 15px; }
+.card dt { font: 700 12px/1.6 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal-deep); }
+.card dd { margin: 0; color: var(--ink-soft); }
+.card .post { display: block; margin-top: 4px; text-decoration: none; background: var(--rust); color: var(--cream); padding: 12px 14px; font: 700 15px/1.25 var(--f-display); box-shadow: var(--lift-sm); }
+.card .post small { display: block; font: 600 12px/1 var(--f-body); opacity: .8; margin-bottom: 5px; }
+.card .none { color: var(--ink-soft); font-style: italic; }
+
+.hint { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); z-index: 2; font: 600 13px/1 var(--f-body); color: var(--on-stage-soft); background: rgba(36,35,34,.7); padding: 8px 12px; border-radius: 999px; transition: opacity .6s; pointer-events: none; }
+
+.pp-switch { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+@media (max-width: 760px) {
+  :root { --nav-h: 58px; }
+  .links { display: none; }
+  .label { padding: 12px 16px 10px; } .label p { font-size: 12.5px; }
+  .card-wrap { top: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); right: 12px; left: 12px; width: auto; }
+  .card { transform: none; }
+  .legend { display: none; }
+  .controls { gap: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .seg button, .ctl { font-size: 12.5px; padding: 8px 9px; min-height: 34px; }
+  .pp-switch { display: none; }
+  .hint { display: none; }
+}
+</style>
+  <script src="../analytics.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../"><i></i>Rick Segrest</a>
+  <nav class="links" aria-label="Main"><a href="../">Home</a><a href="../resume">Resumé</a><a href="../about">About</a></nav>
+  <div class="ext" id="ext"></div>
+</div></header>
+
+<main class="stage" id="stage">
+  <canvas id="map" aria-label="Travel globe. Drag to turn, scroll to zoom, click a place for details."></canvas>
+  <div class="label-wrap"><div class="label grain"><h1>Where I’ve <em>been</em></h1><p id="counts"></p></div></div>
+  <p class="hint" id="hint">Drag to spin · scroll to zoom · click a place</p>
+  <div class="card-wrap" id="card-wrap" hidden><div class="card grain" id="card" role="dialog" aria-live="polite"></div></div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Map"><button type="button" data-mode="world" aria-pressed="true">World globe</button><button type="button" data-mode="us" aria-pressed="false">United States</button></div>
+    <button type="button" class="ctl" id="prev" aria-label="Previous place">‹</button>
+    <button type="button" class="ctl" id="tour" aria-pressed="false">▶ Tour</button>
+    <button type="button" class="ctl" id="next" aria-label="Next place">›</button>
+    <div class="legend" id="legend"></div>
+    <a class="ctl vector" id="to-vector" href="../demos/travel-globe/index.html">Vector view</a>
+  </div>
+</main>
+
+
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script>
+/* What this page needs from the site: the header icons and the blog posts the place cards link to. */
+window.SITE = { ext: [
+  { key: "globe", label: "Travel Map", href: "./" },
+  { key: "github", label: "GitHub", href: "https://github.com/rsegrest" },
+  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/ricksegrest/" },
+  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@ricksegrest" },
+  { key: "x", label: "X (Twitter)", href: "https://x.com/ricksegrest" },
+] };
+window.POSTS = [{ slug: "malaysia-surprising-sanctuary", title: "Malaysia: My Surprising Sanctuary" }];
+</script>
+<script src="paper.js"></script>
+<script>
+(async function () {
+const { ICON, esc } = PAPER;
+const $ = (id) => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+$("ext").innerHTML = SITE.ext.map((e) => `<a href="${e.href}" title="${e.label}" aria-label="${e.label}"${e.key === "globe" ? ' aria-current="page"' : ""}>${ICON[e.key]}</a>`).join("");
+// remember the choice so /globe opens in the last-used style (the vector page links back here)
+store.set("globe-skin", "paper");
+
+/* ---------- palette (paper series tokens) ---------- */
+const STATUS = {
+  lived:   { label: "Lived",          fill: "#a4553c", text: "#efe5d0" },
+  visited: { label: "Visited",        fill: "#c99a3e", text: "#2b2a2a" },
+  seen:    { label: "Passed through", fill: "#79a8a5", text: "#2b2a2a" },
+  planned: { label: "Planned",        fill: "#4e8483", text: "#efe5d0" },
+  want:    { label: "Want to go",     fill: "#efe5d0", text: "#2b2a2a" },
+};
+const STYLES = {
+  a: { ocean: ["#2f5452", "#386260", "#41706d"], land: ["#e9dec6", "#dccdae", "#f1e8d6", "#d3c3a3", "#e3d6bb", "#ece2cc"], landShadow: .32, flatLand: false, graticule: .10, rim: .38 },
+  b: { ocean: ["#2f5452", "#355d5b", "#3b6664"], land: ["#5c7f7c"], landShadow: 0, flatLand: true, graticule: .07, rim: .34 },
+  c: { ocean: ["#1f2a33", "#26343e", "#2d3e49"], land: ["#e6dac0", "#d8c9aa", "#eee4cf", "#cfbe9d", "#dfd1b5", "#e9dec7"], landShadow: .4, flatLand: false, graticule: .12, rim: .45 },
+};
+let styleKey = "a"; // A chosen 2026-11-27; B and C stay in the bar for comparison only
+
+/* ---------- data ---------- */
+const [geo, travel] = await Promise.all([fetch("geo.json").then((r) => r.json()), fetch("travel.json").then((r) => r.json())]);
+function toFeature(f, kind) {
+  const polys = [];
+  for (const r of f.rings) {
+    const c = []; for (let i = 0; i < r.length; i += 2) c.push([r[i], r[i + 1]]);
+    if (c.length < 4) continue;
+    const a = c[0], z = c[c.length - 1]; if (a[0] !== z[0] || a[1] !== z[1]) c.push([a[0], a[1]]);
+    // d3 wants clockwise outer rings; a ring wound the other way would cover the whole sphere
+    if (d3.geoArea({ type: "Polygon", coordinates: [c] }) > 2 * Math.PI) c.reverse();
+    polys.push([c]);
+  }
+  const entry = (kind === "country" ? travel.places.countries : travel.places.states)[f.id];
+  return { type: "Feature", id: f.id, kind, name: entry?.name || f.name, tone: f.tone || 0, entry,
+    geometry: { type: "MultiPolygon", coordinates: polys }, area: d3.geoArea({ type: "MultiPolygon", coordinates: polys }) };
+}
+const COUNTRIES = geo.countries.map((f) => toFeature(f, "country")).sort((a, b) => b.area - a.area);
+for (const f of COUNTRIES) { f.c = d3.geoCentroid(f); let m = 0; for (const p of f.geometry.coordinates) for (const v of p[0]) m = Math.max(m, d3.geoDistance(f.c, v)); f.rad = Math.min(Math.PI, m); }
+const STATES = geo.states.map((f) => toFeature(f, "state")).sort((a, b) => b.area - a.area);
+const statesFC = { type: "FeatureCollection", features: STATES };
+const yearsOf = (e) => (e?.years || []).slice().sort();
+const tourList = (mode) => (mode === "world" ? COUNTRIES : STATES).filter((f) => f.entry)
+  .sort((a, b) => (yearsOf(a.entry)[0] || 9999) - (yearsOf(b.entry)[0] || 9999) || a.name.localeCompare(b.name));
+const nC = Object.keys(travel.places.countries).length, nS = Object.keys(travel.places.states).length;
+$("counts").textContent = `${nC} countries · ${nS} states · from Huntsville, Alabama`;
+const used = new Set([...Object.values(travel.places.countries), ...Object.values(travel.places.states)].map((e) => e.status));
+$("legend").innerHTML = Object.entries(STATUS).filter(([k]) => used.has(k)).map(([, s]) => `<span><i style="background:${s.fill}"></i>${s.label}</span>`).join("");
+
+/* ---------- canvas + view state ---------- */
+const cv = $("map"), ctx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+const view = { lng: -40, lat: 25, zoom: 1 }; // world globe camera
+let mode = "world", selected = null, hover = null, lastInput = performance.now(), fade = 1;
+const proj = d3.geoOrthographic().clipAngle(90).precision(0.6);
+const usProj = d3.geoAlbersUsa();
+const path = d3.geoPath(proj, ctx), usPath = d3.geoPath(usProj, ctx);
+const R = () => Math.min(W, H - 90) * 0.41;
+function resize() {
+  DPR = Math.min(devicePixelRatio || 1, 2); const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  const lb = document.querySelector(".label-wrap").getBoundingClientRect(), top = Math.max(H * .08, lb.bottom - r.top + 14);
+  usProj.fitExtent([[W * .06, top], [W * .94, H - (W < 760 ? 130 : 100)]], statesFC);
+  oceanCache = null; usCache = null;
+}
+
+/* paper grain: one small noise tile, multiplied over the paper */
+const grain = (() => { const c = document.createElement("canvas"); c.width = c.height = 180; const g = c.getContext("2d"), d = g.createImageData(180, 180);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 232 + Math.random() * 23; d.data[i] = v; d.data[i + 1] = v * .98; d.data[i + 2] = v * .94; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); return ctx.createPattern(c, "repeat"); })();
+
+/* the ocean disc: three torn-edge paper layers, lighter toward the light, cached per radius/style */
+let oceanCache = null;
+function oceanCanvas(r) {
+  const key = `${Math.round(r)}-${styleKey}-${DPR}`; if (oceanCache?.key === key) return oceanCache.c;
+  const pad = 40, s = Math.ceil((r + pad) * 2 * DPR), c = document.createElement("canvas"); c.width = c.height = s;
+  const g = c.getContext("2d"); g.scale(DPR, DPR); const o = r + pad, st = STYLES[styleKey];
+  // soft cast shadow under the ball, blurred once here rather than every frame
+  g.save(); g.filter = "blur(14px)"; g.fillStyle = "rgba(0,0,0,.5)"; g.beginPath(); g.arc(o + 10, o + 16, r, 0, 7); g.fill(); g.restore();
+  st.ocean.forEach((col, i) => {
+    const rr = r * (1 - i * .16), off = i * r * .07, n = 90;
+    g.beginPath();
+    for (let k = 0; k <= n; k++) { const t = k / n * Math.PI * 2, j = i ? 1 + (Math.sin(k * 7.3 + i * 3) * .5 + Math.sin(k * 2.1 + i) * .5) * .012 : 1;
+      const x = o - off + Math.cos(t) * rr * j, y = o - off + Math.sin(t) * rr * j; k ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.closePath(); g.save(); if (i) { g.shadowColor = "rgba(10,20,20,.35)"; g.shadowBlur = 6; g.shadowOffsetY = 2; } g.fillStyle = col; g.fill(); g.restore();
+  });
+  oceanCache = { key, c, pad }; return c;
+}
+
+/* paper stars on a slow sky sphere (parallax with the globe) */
+const rnd = ((a) => () => (a = (a * 16807) % 2147483647) / 2147483647)(7);
+const STARS = Array.from({ length: 120 }, () => ({ x: rnd(), y: rnd(), s: 1.6 + rnd() * 3, c: rnd() < .14 ? "#c99a3e" : "#efe5d0" }));
+function star(x, y, s, col) { ctx.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? s * .42 : s, t = k * Math.PI / 4 - Math.PI / 2; ctx.lineTo(x + Math.cos(t) * r, y + Math.sin(t) * r); }
+  ctx.closePath(); ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.save(); ctx.translate(1.2, 1.6); ctx.fill(); ctx.restore(); ctx.fillStyle = col; ctx.fill(); }
+
+/* ---------- drawing ---------- */
+function piecesFor(features, isUS) {
+  if (isUS) { const key = `${W}x${H}`; if (usCache?.key !== key) { const sp = d3.geoPath(usProj); usCache = { key, list: features.map((f) => ({ f, p: new Path2D(sp(f) || "") })) }; } return usCache.list; }
+  const sp = d3.geoPath(proj), ctr = [view.lng, view.lat], out = [];
+  for (const f of features) { if (d3.geoDistance(f.c, ctr) > Math.PI / 2 + f.rad) continue; const d = sp(f); if (d) out.push({ f, p: new Path2D(d) }); }
+  return out;
+}
+let usCache = null;
+function drawPieces(features, pathFn, lift, isUS) {
+  const st = STYLES[styleKey], all = piecesFor(features, isUS), P = new Map(all.map((x) => [x.f, x.p]));
+  pathFn = (f) => { const p = P.get(f); if (p) cur.addPath(p); };
+  let cur; const begin = () => { cur = new Path2D(); };
+  features = all.map((x) => x.f);
+  // unvisited land: one shadow pass + one fill per earth tone (a few big paths, not 250 small ones)
+  const plain = features.filter((f) => !f.entry), visited = features.filter((f) => f.entry);
+  const tones = st.land;
+  if (st.landShadow) { ctx.save(); ctx.translate(lift * .6, lift * .9); begin(); plain.forEach((f) => pathFn(f)); ctx.fillStyle = `rgba(15,12,8,${st.landShadow})`; ctx.fill(cur); ctx.restore(); }
+  for (let t = 0; t < tones.length; t++) { begin(); plain.forEach((f) => { if (f.tone % tones.length === t) pathFn(f); }); ctx.fillStyle = tones[t]; ctx.fill(cur); }
+  begin(); plain.forEach((f) => pathFn(f)); ctx.lineWidth = isUS ? 1 : .7; ctx.strokeStyle = st.flatLand ? "rgba(239,229,208,.12)" : "rgba(80,60,40,.28)"; ctx.stroke(cur);
+  // visited places sit one sheet higher: a deeper shadow, then the status color, then a cut-edge highlight
+  const deep = st.flatLand ? lift * 1.8 : lift * 1.25;
+  for (const f of visited) {
+    const sel = f === selected, hov = f === hover, up = sel ? 3 : hov ? 1.5 : 0;
+    ctx.save(); ctx.translate(deep * .6 + up * .5, deep * .9 + up); ctx.fillStyle = "rgba(10,8,5,.42)"; ctx.fill(P.get(f)); ctx.restore();
+    ctx.save(); ctx.translate(-up * .4, -up);
+    const s = STATUS[f.entry.status] || STATUS.visited; ctx.fillStyle = s.fill; ctx.fill(P.get(f));
+    ctx.lineWidth = sel ? 2.4 : 1; ctx.strokeStyle = sel ? "#f7f0e1" : "rgba(247,240,225,.45)"; ctx.stroke(P.get(f)); ctx.restore();
+  }
+  // unvisited selection/hover: outline only
+  for (const f of [hover, selected]) if (f && !f.entry && P.has(f)) { ctx.lineWidth = 2; ctx.strokeStyle = "#f7f0e1"; ctx.stroke(P.get(f)); }
+}
+function cities(projFn, minZoom) {
+  const list = [];
+  for (const [bag, kind] of [[travel.places.countries, "country"], [travel.places.states, "state"]])
+    for (const e of Object.values(bag)) for (const c of e.cities || []) list.push(c);
+  for (const c of list) {
+    const p = projFn([c.lng, c.lat]); if (!p) continue;
+    if (mode === "world") { const d = d3.geoDistance([c.lng, c.lat], [view.lng, view.lat]); if (d > Math.PI / 2 - .05) continue; }
+    const col = c.kind === "lived" ? "#a4553c" : "#2b2a2a";
+    ctx.beginPath(); ctx.arc(p[0] + 1.5, p[1] + 2, 5, 0, 7); ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 7); ctx.fillStyle = "#f7f0e1"; ctx.fill(); ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, 7); ctx.fillStyle = col; ctx.fill();
+    if (view.zoom >= minZoom || mode === "us") { ctx.font = "700 12px Figtree, sans-serif"; ctx.fillStyle = "#f7f0e1"; ctx.strokeStyle = "rgba(30,25,20,.75)"; ctx.lineWidth = 3; ctx.strokeText(c.name, p[0] + 8, p[1] + 4); ctx.fillText(c.name, p[0] + 8, p[1] + 4); }
+  }
+}
+function frame(now) {
+  const dt = Math.min(.05, (now - (frame.t || now)) / 1000); frame.t = now;
+  step(dt, now);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  const st = STYLES[styleKey];
+  if (mode === "world") {
+    const r = R() * view.zoom, cx = W / 2, cy = (H - 70) / 2 + 10;
+    proj.rotate([-view.lng, -view.lat]).scale(r).translate([cx, cy]);
+    const ox = ((view.lng / 3) % 360 + 360) % 360 / 360, oy = view.lat / 600;
+    for (const s of STARS) { const x = ((s.x - ox + 1) % 1) * W, y = ((s.y + oy + 1) % 1) * H; if (Math.hypot(x - cx, y - cy) > r + 10) star(x, y, s.s, s.c); }
+    const oc = oceanCanvas(r), pad = oceanCache.pad; ctx.drawImage(oc, cx - r - pad, cy - r - pad, (r + pad) * 2, (r + pad) * 2);
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip();
+    if (st.graticule) { ctx.beginPath(); path(d3.geoGraticule10()); ctx.setLineDash([2, 5]); ctx.lineWidth = 1; ctx.strokeStyle = `rgba(239,229,208,${st.graticule})`; ctx.stroke(); ctx.setLineDash([]); }
+    drawPieces(COUNTRIES, path, Math.max(2, r / 160), false);
+    cities(proj, 2.2);
+    // grain, then light from the upper left and a darker rim so the ball reads round
+    ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = grain; ctx.fillRect(cx - r, cy - r, r * 2, r * 2); ctx.globalCompositeOperation = "source-over";
+    const g = ctx.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r);
+    g.addColorStop(0, "rgba(255,248,230,.16)"); g.addColorStop(.55, "rgba(255,248,230,0)"); g.addColorStop(1, `rgba(10,15,20,${st.rim})`);
+    ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    ctx.restore();
+  } else {
+    // the US: states laid out flat on a torn sheet of paper
+    const b = usPath.bounds(statesFC), m = 34;
+    ctx.save(); ctx.translate(10, 14); ctx.fillStyle = "rgba(0,0,0,.45)"; tornRect(b[0][0] - m, b[0][1] - m, b[1][0] + m, b[1][1] + m); ctx.fill(); ctx.restore();
+    ctx.fillStyle = styleKey === "c" ? "#26343e" : styleKey === "b" ? "#2f5452" : "#efe5d0"; tornRect(b[0][0] - m, b[0][1] - m, b[1][0] + m, b[1][1] + m); ctx.fill();
+    ctx.save(); tornRect(b[0][0] - m, b[0][1] - m, b[1][0] + m, b[1][1] + m); ctx.clip();
+    ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = grain; ctx.fillRect(b[0][0] - m, b[0][1] - m, b[1][0] - b[0][0] + 2 * m, b[1][1] - b[0][1] + 2 * m); ctx.globalCompositeOperation = "source-over"; ctx.restore();
+    const usStyle = styleKey === "a" ? { ...STYLES.a, land: ["#d9cbad", "#cdbd9c", "#e2d6bc", "#c8b896", "#d4c5a6", "#ddd0b4"] } : STYLES[styleKey];
+    const keep = STYLES[styleKey]; STYLES[styleKey] = usStyle; drawPieces(STATES, usPath, 2.4, true); STYLES[styleKey] = keep;
+    cities(usProj, 0);
+  }
+  if (fade < 1) { ctx.fillStyle = `rgba(42,41,40,${1 - fade})`; ctx.fillRect(0, 0, W, H); fade = Math.min(1, fade + dt * 4); }
+  requestAnimationFrame(frame);
+}
+function tornRect(x0, y0, x1, y1) {
+  ctx.beginPath(); const n = 60, j = (k, a) => Math.sin(k * 12.9898 + a) * 4 + Math.sin(k * 3.7 + a * 2) * 2;
+  for (let k = 0; k <= n; k++) ctx.lineTo(x0 + (x1 - x0) * k / n, y0 + j(k, 1));
+  for (let k = 0; k <= n / 2; k++) ctx.lineTo(x1 + j(k, 2) * .6, y0 + (y1 - y0) * k / (n / 2));
+  for (let k = n; k >= 0; k--) ctx.lineTo(x0 + (x1 - x0) * k / n, y1 + j(k, 3));
+  for (let k = n / 2; k >= 0; k--) ctx.lineTo(x0 + j(k, 4) * .6, y0 + (y1 - y0) * k / (n / 2));
+  ctx.closePath();
+}
+
+/* ---------- motion: drag, inertia, idle spin, flights ---------- */
+let drag = null, vel = { lng: 0, lat: 0 }, flight = null, touring = false, tourIx = -1, tourT = 0;
+function step(dt, now) {
+  if (mode !== "world") return;
+  if (flight) {
+    flight.t = Math.min(1, flight.t + dt / (calm ? .001 : 1.4)); const e = flight.t < .5 ? 4 * flight.t ** 3 : 1 - (-2 * flight.t + 2) ** 3 / 2;
+    const p = flight.interp(e); view.lng = p[0]; view.lat = p[1]; view.zoom = flight.z0 + (flight.z1 - flight.z0) * e;
+    if (flight.t >= 1) flight = null; return;
+  }
+  if (!drag && (vel.lng || vel.lat)) { view.lng += vel.lng * dt; view.lat = clampLat(view.lat + vel.lat * dt); const k = Math.pow(.5, dt / .35); vel.lng *= k; vel.lat *= k; if (Math.abs(vel.lng) + Math.abs(vel.lat) < .5) vel.lng = vel.lat = 0; }
+  if (!calm && !drag && !selected && !touring && now - lastInput > 6000) view.lng += 5 * dt;
+  if (touring) { tourT += dt; if (tourT > 4.5) advance(1); }
+}
+const clampLat = (v) => Math.max(-80, Math.min(80, v));
+function flyTo(f) {
+  const c = d3.geoCentroid(biggest(f)), z = Math.max(1, Math.min(4, 1.1 / Math.sqrt(Math.max(f.area, .0004)) * .18));
+  flight = { interp: d3.geoInterpolate([view.lng, view.lat], c), z0: view.zoom, z1: z, t: 0 };
+}
+function biggest(f) { let best = null, ba = -1; for (const p of f.geometry.coordinates) { const g = { type: "Polygon", coordinates: p }, a = d3.geoArea(g); if (a > ba) { ba = a; best = g; } } return best; }
+function hit(x, y) {
+  if (mode === "world") { const r = R() * view.zoom, cx = W / 2, cy = (H - 70) / 2 + 10; if (Math.hypot(x - cx, y - cy) > r) return null;
+    const ll = proj.invert([x, y]); if (!ll) return null; for (let i = COUNTRIES.length - 1; i >= 0; i--) if (d3.geoContains(COUNTRIES[i], ll)) return COUNTRIES[i]; return null; }
+  const ll = usProj.invert([x, y]); if (!ll) return null; for (let i = STATES.length - 1; i >= 0; i--) if (d3.geoContains(STATES[i], ll)) return STATES[i]; return null;
+}
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now() }; flight = null; vel.lng = vel.lat = 0; stopTour(); lastInput = performance.now(); hideHint(); });
+cv.addEventListener("pointermove", (e) => {
+  const r = cv.getBoundingClientRect();
+  if (!drag) { if (e.pointerType === "mouse") { const h = hit(e.clientX - r.left, e.clientY - r.top); if (h !== hover) { hover = h; cv.style.cursor = h ? "pointer" : ""; } } return; }
+  if (mode !== "world") return;
+  cv.classList.add("dragging");
+  const k = 0.25 / view.zoom * (400 / R()), dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now(), dts = Math.max(.008, (now - drag.t) / 1000);
+  view.lng -= dx * k; view.lat = clampLat(view.lat + dy * k); vel.lng = -dx * k / dts; vel.lat = dy * k / dts; drag.x = e.clientX; drag.y = e.clientY; drag.t = now; lastInput = now;
+});
+cv.addEventListener("pointerup", (e) => {
+  cv.classList.remove("dragging"); const r = cv.getBoundingClientRect(), moved = drag && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 5; drag = null;
+  if (calm) vel.lng = vel.lat = 0;
+  if (!moved) { vel.lng = vel.lat = 0; select(hit(e.clientX - r.left, e.clientY - r.top), true); }
+});
+cv.addEventListener("wheel", (e) => { if (mode !== "world") return; e.preventDefault(); view.zoom = Math.max(.8, Math.min(6, view.zoom * Math.exp(-e.deltaY * .0015))); lastInput = performance.now(); hideHint(); }, { passive: false });
+// pinch zoom
+const touches = new Map(); let pinch0 = 0, zoom0 = 1;
+cv.addEventListener("pointerdown", (e) => { touches.set(e.pointerId, e); if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoom0 = view.zoom; drag = null; } });
+cv.addEventListener("pointermove", (e) => { if (!touches.has(e.pointerId)) return; touches.set(e.pointerId, e); if (touches.size === 2 && mode === "world") { const [a, b] = [...touches.values()]; view.zoom = Math.max(.8, Math.min(6, zoom0 * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch0)); } });
+["pointerup", "pointercancel"].forEach((t) => cv.addEventListener(t, (e) => touches.delete(e.pointerId)));
+function hideHint() { $("hint").style.opacity = 0; }
+
+/* ---------- selection card ---------- */
+function select(f, fly) {
+  selected = f;
+  if (!f) { $("card-wrap").hidden = true; return; }
+  if (fly && mode === "world") flyTo(f);
+  const e = f.entry, s = e && (STATUS[e.status] || STATUS.visited), yrs = yearsOf(e);
+  const posts = window.POSTS || [], post = e?.blogPostSlug && posts.find((p) => p.slug === e.blogPostSlug);
+  $("card").innerHTML = `<button type="button" class="x" aria-label="Close">×</button><h2>${esc(f.name)}</h2>
+    ${e ? `<span class="tape" style="background:${s.fill};color:${s.text}">${s.label}</span>
+      <dl>${yrs.length ? `<dt>When</dt><dd>${yrs.join(" · ")}</dd>` : ""}${e.cities?.length ? `<dt>Cities</dt><dd>${e.cities.map((c) => esc(c.name)).join(", ")}</dd>` : ""}</dl>
+      ${post ? `<a class="post" href="../blog/${post.slug}"><small>Read the post</small>${esc(post.title)} →</a>` : e.blogPostSlug ? `<a class="post" href="../blog/${e.blogPostSlug}"><small>Read the post</small>${esc(e.blogPostSlug)} →</a>` : ""}`
+      : `<p class="none">Not yet. ${f.kind === "state" ? "One day." : "Maybe someday."}</p>`}`;
+  $("card-wrap").hidden = false; PAPER.tear && 0;
+  $("card").querySelector(".x").onclick = () => select(null);
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape") select(null); if (e.key === "]") advance(1); if (e.key === "[") advance(-1); });
+
+/* ---------- controls ---------- */
+function setMode(m) {
+  mode = m; select(null); hover = null; stopTour(); fade = 0; tourIx = -1;
+  document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m));
+  $("hint").textContent = m === "us" ? "Click a state" : "Drag to spin · scroll to zoom · click a place"; $("hint").style.opacity = 1; setTimeout(hideHint, 3500);
+}
+document.querySelector(".seg").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
+function advance(d) { const l = tourList(mode); if (!l.length) return; tourIx = (tourIx + d + l.length) % l.length; tourT = 0; select(l[tourIx], true); }
+function stopTour() { touring = false; $("tour").setAttribute("aria-pressed", "false"); $("tour").textContent = "▶ Tour"; }
+$("tour").onclick = () => { if (touring) return stopTour(); touring = true; $("tour").setAttribute("aria-pressed", "true"); $("tour").textContent = "❚❚ Pause"; advance(1); };
+$("prev").onclick = () => { stopTour(); advance(-1); }; $("next").onclick = () => { stopTour(); advance(1); };
+addEventListener("resize", resize); resize();
+document.fonts && document.fonts.ready.then(() => PAPER.tearAll());
+requestAnimationFrame(frame);
+window.__globe = { view, select, setMode, COUNTRIES, STATES, get mode() { return mode; } };
+})();
+</script>
+</body>
+</html>

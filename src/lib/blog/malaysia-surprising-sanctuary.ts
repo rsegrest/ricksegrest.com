@@ -12,9 +12,9 @@ export const malaysia_sanctuary: BlogPost = {
     published: true,
     featured: true,
     readingTime: 7,
-    article: `The flight from Atlanta to Kuala Lumpur was brutal. Twenty-two hours with a layover in Abu Dhabi, and I lost thirteen hours along the way. Luckily I brought an inflatable airplane pillow I'd ordered from Amazon before I left, which literally saved my butt. Still, I was almost useless when I got there.
+    article: `The flight from Atlanta to Kuala Lumpur was brutal. Twenty-two hours with a layover in Abu Dhabi, and I lost thirteen hours along the way. Luckily I brought an inflatable airplane pillow I’d ordered from Amazon before I left, which literally saved my butt. Still, I was almost useless when I got there.
 
-Most people don't know or think much about Malaysia. I had only recently been learning about it as a haven for digital nomads and expatriates, and I wanted to see for myself. So I went in September 2025 for the Nomad Capitalist Live event. I really didn't know what to expect, but was surprised and amazed by what I'd found. Now I want to go back, possibly to stay.
+Most people don’t know or think much about Malaysia. I had only recently been learning about it as a haven for digital nomads and expatriates, and I wanted to see for myself. So I went in September 2025 for the Nomad Capitalist Live event. I really didn’t know what to expect, but was surprised and amazed by what I’d found. Now I want to go back, possibly to stay.
 
 <figure>
   <img src="/images/malaysia/majestic-hotel-bar.jpg" alt="The Majestic Hotel lobby with grand piano and crystal chandelier" />
@@ -49,11 +49,11 @@ At the nearby Central Market, you could get dinner on the street for $2-3, and i
   </figure>
 </div>
 
-My reason for planning to attend the Nomad Capitalist event was that I've noticed that I am about ten times happier when I'm abroad. The keynote speakers included Steve Wozniak, Glenn Greenwald, former UK Chancellor of the Exchequer Kwasi Kwarteng, and MC Andrew Henderson, whose YouTube channel and book I'd been following before signing up.
+My reason for planning to attend the Nomad Capitalist event was that I’ve noticed that I am about ten times happier when I’m abroad. The keynote speakers included Steve Wozniak, Glenn Greenwald, former UK Chancellor of the Exchequer Kwasi Kwarteng, and MC Andrew Henderson, whose YouTube channel and book I’d been following before signing up.
 
 The other speakers spoke in detail about how to invest, travel, and diversify away from the United States -- starting businesses and buying property abroad. I love many things about the US, but as time goes by and world dynamics shift, my wife and I have taken every opportunity to see the rest of the world. We also have dreams of a second (or first?) home base abroad.
 
-If you're interested in Southeastern Asian culture, it all comes together here. Chinese, Japanese, Thai, and Indian people, their food, and their art and influence was juxtaposed and distributed throughout Kuala Lumpur, along with the surprisingly rich Malay culture, with remnants of British colonization. Although the slim majority of Malays practice Islam, they encourage other religious practices and welcome visitors from around the world. The Batu Caves temple (Hindu) on the edge of the city, and Chin Swee temple (Buddhist) in the nearby Genting Highlands are beautiful sanctuaries built near the city.
+If you’re interested in Southeastern Asian culture, it all comes together here. Chinese, Japanese, Thai, and Indian people, their food, and their art and influence was juxtaposed and distributed throughout Kuala Lumpur, along with the surprisingly rich Malay culture, with remnants of British colonization. Although the slim majority of Malays practice Islam, they encourage other religious practices and welcome visitors from around the world. The Batu Caves temple (Hindu) on the edge of the city, and Chin Swee temple (Buddhist) in the nearby Genting Highlands are beautiful sanctuaries built near the city.
 
 <div class="photo-grid">
   <figure>
@@ -96,11 +96,11 @@ If you're interested in Southeastern Asian culture, it all comes together here. 
   <figcaption>ABOVE VIDEO: A moment of zen at the Chin Swee Temple.</figcaption>
 </figure>
 
-The city itself is more densely populated than Hong Kong, but it doesn't seem that way at all. It has grown and developed very quickly, in a vertical direction, both structurally and economically. Kuala Lumpur is a forest of modern skyscrapers rising from the jungle. Clearly following in China and Singapore's economic footsteps, not only is it highly developed, but it is also very inexpensive, safe, friendly, culturally rich, English-speaking.
+The city itself is more densely populated than Hong Kong, but it doesn’t seem that way at all. It has grown and developed very quickly, in a vertical direction, both structurally and economically. Kuala Lumpur is a forest of modern skyscrapers rising from the jungle. Clearly following in China and Singapore’s economic footsteps, not only is it highly developed, but it is also very inexpensive, safe, friendly, culturally rich, English-speaking.
 
 <figure>
   <img src="/images/malaysia/petronas-towers-night.jpg" alt="Petronas Twin Towers illuminated at night with pink fountains" />
-  <figcaption>The Petronas Twin Towers at night. I didn't make it up to the skybridge. Yet.</figcaption>
+  <figcaption>The Petronas Twin Towers at night. I didn’t make it up to the skybridge. Yet.</figcaption>
 </figure>
 
 <figure style="max-width:500px;margin:1.5rem auto;">
@@ -108,12 +108,12 @@ The city itself is more densely populated than Hong Kong, but it doesn't seem th
   <figcaption>An indoor amusement park in the Genting Highlands.</figcaption>
 </figure>
 
-Our kids will be grown soon, and it doesn't take a mathematician to see that the cost of living in a place like Malaysia (or even Mexico) grants you a lot more freedom to travel, start a business, or just retire and enjoy family life if you choose.
+Our kids will be grown soon, and it doesn’t take a mathematician to see that the cost of living in a place like Malaysia (or even Mexico) grants you a lot more freedom to travel, start a business, or just retire and enjoy family life if you choose.
 
 <div class="photo-grid">
   <figure>
     <img src="/images/malaysia/truefitt-and-hill.jpg" alt="Truefitt & Hill barbershop storefront in Kuala Lumpur mall" />
-    <figcaption>Truefitt & Hill, est. 1805, St. James's London — in a Kuala Lumpur mall, where I got the best haircut of my life.</figcaption>
+    <figcaption>Truefitt & Hill, est. 1805, St. James’s London — in a Kuala Lumpur mall, where I got the best haircut of my life.</figcaption>
   </figure>
   <figure>
     <img src="/images/malaysia/majestic-hotel-robe-selfie.jpg" alt="Rick in hotel bathrobe selfie" />
@@ -123,16 +123,16 @@ Our kids will be grown soon, and it doesn't take a mathematician to see that the
 
 <figure>
   <img src="/images/malaysia/durian-stall.jpg" alt="Durian stall at night with neon sign and string lights" />
-  <figcaption>Durian Boi had to set up shop in an outdoor pavilion so he wouldn't offend anyone.</figcaption>
+  <figcaption>Durian Boi had to set up shop in an outdoor pavilion so he wouldn’t offend anyone.</figcaption>
 </figure>
 
-I went by myself on this trip, and I hope to take my family back there next time. I didn't get to visit the rainforest park or the bird park in the middle of the city. I couldn't get a ticket to go to the top of the Petronas Twin Towers or cross the skybridge -- 558 feet off the ground and made of glass. I didn't get to one of the many bars or restaurants at the top of a skyscraper. And I completely missed trying infamous durian, the tropical fruit native to Southeast Asia that you have to wear gloves to eat, and that's so controversial and smelly it's banned from most indoor spaces. I'm told you'll either love it or hate it, but there are very few foods that I hate.
+I went by myself on this trip, and I hope to take my family back there next time. I didn’t get to visit the rainforest park or the bird park in the middle of the city. I couldn’t get a ticket to go to the top of the Petronas Twin Towers or cross the skybridge -- 558 feet off the ground and made of glass. I didn’t get to one of the many bars or restaurants at the top of a skyscraper. And I completely missed trying infamous durian, the tropical fruit native to Southeast Asia that you have to wear gloves to eat, and that’s so controversial and smelly it’s banned from most indoor spaces. I’m told you’ll either love it or hate it, but there are very few foods that I hate.
 
-These missed adventures give me reasons to go back. But they're not the real reason I think about Malaysia.
+These missed adventures give me reasons to go back. But they’re not the real reason I think about Malaysia.
 
 Unfortunately, when I got back home, my mom had major surgery scheduled. I had considered cancelling my trip. I was immediately plunged into spending most of my day confined to a hospital or physical therapy cell, trying and failing to care for my mother when she was not strong enough to recover from surgery. Trying and failing to reason with less-than-reasonable people at work who had zero sympathy for my situation, who expected me to work through a government shutdown while I was watching my mom die, as they were at home playing Dungeons & Dragons, forbidden to work.
 
-Malaysia made me realize that there's a big world out there to explore, teeming with rich life and culture.
+Malaysia made me realize that there’s a big world out there to explore, teeming with rich life and culture.
 
 I felt almost guilty, at times, for going through with my plans. But I now realize that the freedom and optimism of that trip kept me from being overwhelmed with the stress, sorrow, and loss that I was confined to when I returned. I started thinking of travel not just as a great adventure, but my own form of therapy: the memories I made were a bridge back to sanity when my life buried me in burdens.`,
   };

@@ -4,7 +4,7 @@ export const hyperfocus_planner: Project = {
     id: "hyperfocus-planner",
     title: "Hyperfocus Planner",
     description:
-      "A to-do app that actually plans your day for you. Tell it your big goals and it breaks them down into today's tasks — then schedules them on your calendar. Designed for deep, focused work.",
+      "A to-do app that actually plans your day for you. Tell it your big goals and it breaks them down into today’s tasks — then schedules them on your calendar. Designed for deep, focused work.",
     category: "Web Apps",
     tags: ["React", "TypeScript", "Productivity"],
     date: "2026-04-06",
@@ -32,11 +32,11 @@ This app does that breakdown for you.
 
 ### The Design Philosophy
 
-The interface is intentionally calm. No notifications. No gamification. No social features. No streaks or points or pressure. Just your goals, broken down into today's work, with a clear sense of progress.
+The interface is intentionally calm. No notifications. No gamification. No social features. No streaks or points or pressure. Just your goals, broken down into today’s work, with a clear sense of progress.
 
-It's designed for deep work — the kind of focused, uninterrupted sessions where real progress happens. The app gets out of your way so you can stay in flow.
+It’s designed for deep work — the kind of focused, uninterrupted sessions where real progress happens. The app gets out of your way so you can stay in flow.
 
-### Why It's Different
+### Why It’s Different
 
 Most productivity apps are either too simple (a blank list) or too complex (a project management tool designed for teams). This sits in the sweet spot: smart enough to do the planning for you, simple enough that you actually use it.`,
   };

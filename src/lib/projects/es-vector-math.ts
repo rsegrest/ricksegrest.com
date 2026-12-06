@@ -4,7 +4,7 @@ export const es_vector_math: Project = {
     id: "es-vector-math",
     title: "ES Vector Math",
     description:
-      "A math toolkit for making things move on screen. The foundational number-crunching that powers games, animations, and physics simulations — packaged up so other developers don't have to reinvent it.",
+      "A math toolkit for making things move on screen. The foundational number-crunching that powers games, animations, and physics simulations — packaged up so other developers don’t have to reinvent it.",
     category: "Libraries",
     tags: ["TypeScript", "Math", "NPM", "Graphics"],
     date: "2024-12-22",
@@ -18,13 +18,13 @@ export const es_vector_math: Project = {
     ],
     article: `## What It Is
 
-Every time something moves on a screen — a character walking, a ball bouncing, a spaceship turning — there's vector math happening under the hood. Position, velocity, direction, distance: these are all vectors.
+Every time something moves on a screen — a character walking, a ball bouncing, a spaceship turning — there’s vector math happening under the hood. Position, velocity, direction, distance: these are all vectors.
 
 This library is a clean, focused toolkit for doing that math. Instead of every game developer writing the same "calculate the distance between two points" function for the hundredth time, they can just use this.
 
-### What's In It
+### What’s In It
 
-The basics you'd expect: add two positions together, find the distance between things, figure out which direction something is facing. But also the stuff that makes movement feel natural: smooth interpolation between points, random scattering within a radius, projecting one vector onto another.
+The basics you’d expect: add two positions together, find the distance between things, figure out which direction something is facing. But also the stuff that makes movement feel natural: smooth interpolation between points, random scattering within a radius, projecting one vector onto another.
 
 ### Why I Built It
 
@@ -32,7 +32,7 @@ I was working on game projects and kept copying the same math functions from one
 
 ### The Design Philosophy
 
-The library is **immutable by default** — operations create new values instead of modifying existing ones. This prevents an entire category of bugs where you accidentally change a position that something else was still using. It's a small design choice that eliminates a lot of headaches.
+The library is **immutable by default** — operations create new values instead of modifying existing ones. This prevents an entire category of bugs where you accidentally change a position that something else was still using. It’s a small design choice that eliminates a lot of headaches.
 
-It's also **zero dependencies** — the entire library is self-contained. No chain of third-party packages. No "left-pad" situations. Just clean math that works anywhere JavaScript runs.`,
+It’s also **zero dependencies** — the entire library is self-contained. No chain of third-party packages. No "left-pad" situations. Just clean math that works anywhere JavaScript runs.`,
   };
