@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/globe", "destination": "/globe/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/globe", "destination": "/demos/travel-globe/index.html" },
-    { "source": "/globe/", "destination": "/demos/travel-globe/index.html" },
     { "source": "/demos/(.*)", "destination": "/demos/$1" },
-    { "source": "/:path((?!demos/).*)", "destination": "/index.html" }
+    { "source": "/:path((?!demos/|globe/).*)", "destination": "/index.html" }
   ]
 }
