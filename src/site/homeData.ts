@@ -371,7 +371,7 @@ export const HERO_COPY: { head: string; sub: string }[] = [
  },
  {
   "head": "Technology, design, and storytelling, pointed at real problems.",
-  "sub": "I bring engineering, UX, AI, writing, and media production together to turn creative ideas into tools organizations rely on, and habits that last."
+  "sub": "I bring technology to task."
  },
  {
   "head": "From first sketch to “this is just how we work now.”",
