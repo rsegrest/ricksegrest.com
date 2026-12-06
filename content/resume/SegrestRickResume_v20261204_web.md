@@ -100,7 +100,7 @@ Conceived from my own writing workflow: a local-first writing app that works off
 
 #### Smiley Star Card: a behavior-support app for families and schools
 
-Conceived to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase for iOS, Android, and the web, synced across devices, and used every day between home and school.
+Conceived to meet a need in my own family: it turns paper behavior cards into a shared daily feedback loop between parents and teachers. Built with Flutter and Firebase for iOS, Android, and the web, synced across devices, and used every day between home and school. → [smileystarcard.com](https://smileystarcard.com)
 
 #### @vector-display: 6 open-source NPM packages for vector graphics
 
