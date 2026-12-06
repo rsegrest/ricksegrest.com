@@ -1,8 +1,13 @@
 /* Site analytics for ricksegrest.com, brainstormtracker.com, and smileystarcard.com (one PostHog project).
    Built by scripts/build-analytics.mjs into public/analytics.js; the same file is copied to the two app sites.
 
-   What it records: page views (including in-page navigation), time on page (page leave), clicks (autocapture), and
-   session recordings with every form input masked. Visitors who send Do Not Track are not tracked.
+   What it records everywhere: page views (including in-page navigation), time on page (page leave), and clicks
+   (autocapture). Visitors who send Do Not Track are not tracked, and bots are dropped.
+   ricksegrest.com: also session recordings (every form input masked), with PostHog's usual cookie so return visits
+   are recognized.
+   The app sites (brainstormtracker.com, smileystarcard.com) run cookieless with no recordings (Rick, 2026-12-06), to
+   keep their privacy pages’ promises: no cookie or stored ID in the browser; PostHog tells visitors apart only within a
+   day, server-side. This needs “Cookieless server hash mode” on in the PostHog project, or those events are ignored.
    It runs only on the three real domains, so previews and local builds don’t count as visits; add ?analytics=debug to
    any address to run it there with console logging. */
 // The slim build plus only the extensions these sites use (page analytics and session replay), which keeps the script
@@ -16,7 +21,10 @@ const KEY = "";
 const HOST = "https://us.i.posthog.com";
 
 const SITES = /(^|\.)(ricksegrest|brainstormtracker|smileystarcard)\.com$/;
-const debug = new URLSearchParams(location.search).get("analytics") === "debug";
+const APP_SITES = /(^|\.)(brainstormtracker|smileystarcard)\.com$/;
+const debug = /^debug/.test(new URLSearchParams(location.search).get("analytics") ?? "");
+// ?analytics=debug-app tries the app sites’ cookieless settings on any host.
+const appSite = APP_SITES.test(location.hostname) || new URLSearchParams(location.search).get("analytics") === "debug-app";
 
 if (KEY && (SITES.test(location.hostname) || debug)) {
   posthog.init(KEY, {
@@ -27,8 +35,9 @@ if (KEY && (SITES.test(location.hostname) || debug)) {
     autocapture: true,
     person_profiles: "identified_only",
     respect_dnt: true,
-    session_recording: { maskAllInputs: true },
-    __extensionClasses: { ...AnalyticsExtensions, ...SessionReplayExtensions },
+    ...(appSite
+      ? { cookieless_mode: "always" as const, disable_session_recording: true, __extensionClasses: { ...AnalyticsExtensions } }
+      : { session_recording: { maskAllInputs: true }, __extensionClasses: { ...AnalyticsExtensions, ...SessionReplayExtensions } }),
     debug,
     opt_out_useragent_filter: debug, // so a test browser isn’t dropped as a bot; real visits keep the bot filter
   });
