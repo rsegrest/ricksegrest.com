@@ -67,7 +67,7 @@ export function AboutPage() {
               <p>Based on my own writing workflow, BrainStormTracker captures your stream of consciousness, letting you edit, sort, and combine your thoughts after you get them down.</p>
               <p>The app can work completely offline, including speech recognition with a local AI model. It supports exporting your writing in multiple formats, and allows in-app user feedback for me to find continuous improvements.</p>
               <div className="chips"><span className="chip">Desktop</span><span className="chip">iPhone</span><span className="chip">iPad</span></div>
-              <div className="actions"><a className="btn" href="https://brainstormtracker.com">{Icon.ext} Try the beta</a></div>
+              <div className="actions"><a className="btn" href="https://brainstormtracker.com">{Icon.ext} Visit brainstormtracker.com</a></div>
             </div>
           </article>
           <article className="fun-card">
@@ -77,6 +77,7 @@ export function AboutPage() {
               <h3>Smiley Star Card</h3>
               <p>Created to meet my own son’s needs, it shows him and us how he is succeeding and where he is falling short, syncing behavior cards with a shared daily feedback loop between parents and teachers. Built to be cross-platform with Flutter and Firebase, there are versions for iPhone, iPad, Android, and the web, synced across all devices on the same account, to be used every day between home and school.</p>
               <div className="chips"><span className="chip">iOS</span><span className="chip">Android</span><span className="chip">Web</span><span className="chip">Flutter</span><span className="chip">Firebase</span></div>
+              <div className="actions"><a className="btn" href="https://smileystarcard.com">{Icon.ext} Visit smileystarcard.com</a></div>
             </div>
           </article>
         </div>
