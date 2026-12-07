@@ -33,7 +33,7 @@ export const APPS: AppCard[] = [
     text: "Help your children form good behavior habits through consistency and feedback they can easily see with an app for parents and teachers that syncs between phones, tablets, and the web.",
     img: "/media/about/ssc-home-card.jpg",
     alt: "Smiley Star Card’s Home Card: a child’s morning routine rated with stars, faces, and triangles",
-    tape: "In daily use",
+    tape: "In private beta",
     tapeTone: "teal",
     href: "https://smileystarcard.com",
     linkLabel: "Visit smileystarcard.com",

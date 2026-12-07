@@ -73,7 +73,7 @@ export function AboutPage() {
           <article className="fun-card">
             <div className="fun-art"><img src={pub("/media/about/ssc-home-card.jpg")} alt="Smiley Star Card’s Home Card: a child’s morning routine rated with stars, faces, and triangles" /></div>
             <div className="fun-body">
-              <span className="tape teal">In daily use</span>
+              <span className="tape teal">In private beta</span>
               <h3>Smiley Star Card</h3>
               <p>Created to meet my own son’s needs, it shows him and us how he is succeeding and where he is falling short, syncing behavior cards with a shared daily feedback loop between parents and teachers. Built to be cross-platform with Flutter and Firebase, there are versions for iPhone, iPad, Android, and the web, synced across all devices on the same account, to be used every day between home and school.</p>
               <div className="chips"><span className="chip">iOS</span><span className="chip">Android</span><span className="chip">Web</span><span className="chip">Flutter</span><span className="chip">Firebase</span></div>
